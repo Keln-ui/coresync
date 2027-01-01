@@ -3,232 +3,194 @@
 {% block title %}CoreSynch Academic — Empowering Educators and Learners{% endblock %}
 
 {% block content %}
-<div class="academic-home">
-  <!-- ============================================================
-       HERO SECTION
-       ============================================================ -->
-  <section class="home-hero academic-hero">
-    <div class="academic-hero-orb academic-hero-orb-one" aria-hidden="true"></div>
-    <div class="academic-hero-orb academic-hero-orb-two" aria-hidden="true"></div>
+<div class="cs-academic-home">
+  <section class="cs-academic-hero">
+    <div class="cs-hero-grid" aria-hidden="true"></div>
+    <div class="cs-hero-glow cs-hero-glow-left" aria-hidden="true"></div>
+    <div class="cs-hero-glow cs-hero-glow-right" aria-hidden="true"></div>
     <div class="container">
-      <div class="academic-hero-layout">
-        <div class="academic-hero-copy">
-          <p class="academic-eyebrow"><span></span> KENYAN CURRICULUM PLATFORM</p>
-          <h1>Learn more.<br><span>Teach with confidence.</span></h1>
-          <p class="academic-intro">
-            Access thousands of CBC &amp; 8-4-4 revision materials, create lesson schemes of work in minutes, and discover verified teaching roles across Kenya.
-          </p>
-          
-          <div class="academic-actions">
-            <a class="academic-button-primary" href="{% url 'search_materials' %}">
-              <i class="bi bi-journal-bookmark-fill"></i> Explore Revision Library
-            </a>
-            <a class="academic-button-secondary" href="{% url 'sow_generator' %}">
-              <i class="bi bi-calendar2-range"></i> Scheme of Work
-            </a>
-            <a class="academic-button-secondary" href="{% url 'ai_assistant' %}">
-              <i class="bi bi-stars"></i> AI Assistant
-            </a>
-          </div>
+      <div class="cs-academic-hero-layout">
+        <div class="cs-academic-hero-copy">
+          <div class="cs-hero-eyebrow"><span class="cs-hero-eyebrow-dot"></span> Kenya's learning &amp; teaching hub</div>
+          <h1>Everything you need to <span>learn, plan and grow.</span></h1>
+          <p>Study smarter with trusted revision resources, build lesson-ready schemes of work, and find teaching opportunities in one place.</p>
 
-          <div class="home-hero-stats">
-            <div><strong>{{ total_materials|default:"1,000" }}+</strong><span>Study Resources</span></div>
-            <div><strong>{{ featured_jobs|length }}+</strong><span>Open Positions</span></div>
-            <div><strong>Free</strong><span>Lesson Planning</span></div>
-            <div><strong>100%</strong><span>CBC Aligned</span></div>
+          <form class="cs-academic-search" method="get" action="{% url 'search_materials' %}">
+            <i class="bi bi-search"></i>
+            <input type="search" name="q" placeholder="Search for Mathematics, Grade 8, past papers..." aria-label="Search revision materials">
+            <button type="submit">Search <i class="bi bi-arrow-right"></i></button>
+          </form>
+
+          <div class="cs-popular-searches">
+            <span>Popular:</span>
+            <a href="{% url 'search_materials' %}?curriculum=cbe">CBC</a>
+            <a href="{% url 'search_materials' %}?curriculum=844">8-4-4</a>
+            <a href="{% url 'search_materials' %}?type=past_paper">Past papers</a>
+            <a href="{% url 'search_materials' %}?price=free">Free resources</a>
           </div>
         </div>
 
-        <div class="academic-preview">
-          <div class="academic-preview-top">
-            <div class="d-flex align-items-center gap-2">
-              <span class="workspace-mark" style="background: #ede9fe; color: #7c3aed;">
-                <i class="bi bi-mortarboard-fill"></i>
-              </span>
-              <div>
-                <strong style="font-size: 0.95rem; display: block;">Academic Hub</strong>
-                <small class="text-muted">CBC &amp; 8-4-4 Curriculum</small>
-              </div>
+        <div class="cs-hero-visual" aria-label="CoreSynch study dashboard illustration">
+          <div class="cs-visual-orbit cs-visual-orbit-one"></div>
+          <div class="cs-visual-orbit cs-visual-orbit-two"></div>
+          <div class="cs-visual-spark cs-spark-one"><i class="bi bi-stars"></i></div>
+          <div class="cs-visual-spark cs-spark-two"><i class="bi bi-plus-lg"></i></div>
+
+          <div class="cs-visual-main-card">
+            <div class="cs-visual-card-head">
+              <div class="cs-visual-avatar"><i class="bi bi-mortarboard-fill"></i></div>
+              <div><span>TODAY'S WORKSPACE</span><strong>Keep moving forward</strong></div>
+              <span class="cs-visual-status">Online</span>
             </div>
-            <span class="converter-live"><i></i> LIVE REVISION</span>
+            <div class="cs-visual-progress">
+              <div class="cs-visual-progress-head"><span>Study progress</span><strong>72%</strong></div>
+              <div class="cs-visual-progress-track"><span></span></div>
+            </div>
+            <div class="cs-visual-days">
+              <span class="complete">M</span><span class="complete">T</span><span class="complete">W</span><span class="active">T</span><span>F</span><span>S</span>
+            </div>
           </div>
 
-          <div class="p-3 mb-3 bg-light rounded-3 border">
-            <span class="text-uppercase small fw-bold text-primary d-block mb-1">Instant Resource Access</span>
-            <h4 class="fw-bold mb-1" style="font-size: 1.25rem;">Revision Notes &amp; Past Papers</h4>
-            <p class="text-muted small mb-2">Download official KNEC past papers, termly marking schemes, and classroom notes.</p>
-            <a href="{% url 'search_materials' %}" class="fw-semibold small text-primary">Browse Revision Library <i class="bi bi-arrow-right"></i></a>
+          <div class="cs-visual-subject cs-visual-math">
+            <span><i class="bi bi-calculator"></i></span>
+            <div><strong>Mathematics</strong><small>Algebra &amp; geometry</small></div>
           </div>
-
-          <div class="workspace-links">
-            <a href="{% url 'sow_generator' %}" class="academic-preview-shortcut">
-              <div class="d-flex align-items-center">
-                <span class="academic-preview-shortcut-icon academic-shortcut-amber">
-                  <i class="bi bi-calendar2-check"></i>
-                </span>
-                <div>
-                  <strong>Scheme of Work Generator</strong>
-                  <small>Automated lesson planning &amp; export</small>
-                </div>
-              </div>
-              <i class="bi bi-arrow-up-right text-muted"></i>
-            </a>
-
-            <a href="{% url 'bom_jobs' %}" class="academic-preview-shortcut">
-              <div class="d-flex align-items-center">
-                <span class="academic-preview-shortcut-icon academic-shortcut-green">
-                  <i class="bi bi-briefcase"></i>
-                </span>
-                <div>
-                  <strong>BOM Teaching Vacancies</strong>
-                  <small>{{ featured_jobs|length }} featured opportunities</small>
-                </div>
-              </div>
-              <i class="bi bi-arrow-up-right text-muted"></i>
-            </a>
-
-            <a href="{{ converter_home_url }}" class="academic-preview-shortcut">
-              <div class="d-flex align-items-center">
-                <span class="academic-preview-shortcut-icon workspace-icon-purple">
-                  <i class="bi bi-file-earmark-pdf"></i>
-                </span>
-                <div>
-                  <strong>Document Converter</strong>
-                  <small>PDF to Word &amp; 14 file utilities</small>
-                </div>
-              </div>
-              <i class="bi bi-arrow-up-right text-muted"></i>
-            </a>
+          <div class="cs-visual-subject cs-visual-english">
+            <span><i class="bi bi-book"></i></span>
+            <div><strong>English</strong><small>Reading &amp; writing</small></div>
           </div>
-
-          <div class="academic-trust-note mt-3">
-            <i class="bi bi-check-circle-fill text-success"></i> Used daily by teachers and schools across Kenya
+          <div class="cs-visual-resource">
+            <span class="cs-resource-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
+            <div><strong>12 resources</strong><small>Ready to explore</small></div>
+          </div>
+          <div class="cs-visual-books" aria-hidden="true">
+            <span></span><span></span><span></span>
           </div>
         </div>
+      </div>
+
+      <div class="cs-hero-stats">
+        <div><strong>{{ total_materials|default:"1,250" }}+</strong><span>Revision resources</span></div>
+        <div><strong>CBC &amp; 8-4-4</strong><span>Curriculum coverage</span></div>
+        <div><strong>{{ featured_jobs|length|default:"10" }}+</strong><span>Teaching opportunities</span></div>
+        <div><strong>All in one</strong><span>Learning workspace</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       CORE TOOLS GRID
-       ============================================================ -->
-  <section class="academic-tools-section">
+  <section class="cs-curriculum-section">
     <div class="container">
-      <div class="academic-section-heading">
-        <span class="converter-badge-new">Essential Tools</span>
-        <h2>Everything You Need in One Unified Space</h2>
-        <p>Built specifically for Kenyan educators, students, and school administrators.</p>
+      <div class="cs-section-heading cs-section-heading-row">
+        <div><span class="cs-section-kicker">LEARN BY CURRICULUM</span><h2>Find the right resources for every stage</h2></div>
+        <a href="{% url 'search_materials' %}" class="cs-text-link">Explore all resources <i class="bi bi-arrow-right"></i></a>
       </div>
 
-      <div class="academic-tools-grid">
-        <a class="academic-tool-card academic-tool-materials" href="{% url 'search_materials' %}">
-          <span class="academic-tool-icon"><i class="bi bi-journal-richtext"></i></span>
-          <span class="academic-tool-kicker">REVISE</span>
-          <h3>Revision Materials</h3>
-          <p>Explore comprehensive notes, past exams, and marking schemes across all forms and junior school grades.</p>
-          <span class="academic-tool-link">Open Library <i class="bi bi-arrow-up-right"></i></span>
+      <div class="cs-curriculum-grid">
+        <a href="{% url 'search_materials' %}?curriculum=cbe" class="cs-curriculum-card cs-curriculum-sage">
+          <div class="cs-curriculum-icon"><i class="bi bi-person-arms-up"></i></div>
+          <div class="cs-curriculum-copy"><span>Grades 7-9</span><h3>Junior School</h3><p>CBC notes, projects and assessments</p></div>
+          <i class="bi bi-arrow-up-right cs-curriculum-arrow"></i>
         </a>
-
-        <a class="academic-tool-card academic-tool-sow" href="{% url 'sow_generator' %}">
-          <span class="academic-tool-icon"><i class="bi bi-calendar-range"></i></span>
-          <span class="academic-tool-kicker">PLAN</span>
-          <h3>Scheme of Work Generator</h3>
-          <p>Create professionally formatted lesson schemes of work ready for submission and classroom teaching.</p>
-          <span class="academic-tool-link">Generate Scheme <i class="bi bi-arrow-up-right"></i></span>
+        <a href="{% url 'search_materials' %}?curriculum=cbe" class="cs-curriculum-card cs-curriculum-blue">
+          <div class="cs-curriculum-icon"><i class="bi bi-mortarboard-fill"></i></div>
+          <div class="cs-curriculum-copy"><span>Grades 10-12</span><h3>Senior School</h3><p>Pathways, subjects and examinations</p></div>
+          <i class="bi bi-arrow-up-right cs-curriculum-arrow"></i>
         </a>
-
-        <a class="academic-tool-card academic-tool-jobs" href="{% url 'bom_jobs' %}">
-          <span class="academic-tool-icon"><i class="bi bi-briefcase"></i></span>
-          <span class="academic-tool-kicker">CAREERS</span>
-          <h3>Teaching Opportunities</h3>
-          <p>Find Board of Management (BOM) vacancies and private homeschooling tutor positions throughout Kenya.</p>
-          <span class="academic-tool-link">Browse Roles <i class="bi bi-arrow-up-right"></i></span>
+        <a href="{% url 'search_materials' %}?curriculum=844" class="cs-curriculum-card cs-curriculum-gold">
+          <div class="cs-curriculum-icon"><i class="bi bi-backpack-fill"></i></div>
+          <div class="cs-curriculum-copy"><span>Forms 1-4</span><h3>Secondary School</h3><p>Past papers and 8-4-4 revision</p></div>
+          <i class="bi bi-arrow-up-right cs-curriculum-arrow"></i>
         </a>
-
-        <a class="academic-tool-card academic-tool-converter" href="{{ converter_home_url }}">
-          <span class="academic-tool-icon"><i class="bi bi-file-earmark-diff"></i></span>
-          <span class="academic-tool-kicker">FILES</span>
-          <h3>Document Studio</h3>
-          <p>Convert exam papers, compress student reports, merge PDF notes, and watermark test papers.</p>
-          <span class="academic-tool-link">Open Converter <i class="bi bi-arrow-up-right"></i></span>
+        <a href="{% url 'search_materials' %}?q=primary" class="cs-curriculum-card cs-curriculum-coral">
+          <div class="cs-curriculum-icon"><i class="bi bi-stars"></i></div>
+          <div class="cs-curriculum-copy"><span>Primary</span><h3>Early Learning</h3><p>Competency activities and practice</p></div>
+          <i class="bi bi-arrow-up-right cs-curriculum-arrow"></i>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       FEATURED TEACHING JOBS
-       ============================================================ -->
-  <section class="py-5 bg-white border-top border-bottom">
+  <section class="cs-tools-section">
     <div class="container">
-      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-        <div>
-          <span class="converter-badge-new mb-1">Featured Roles</span>
-          <h2 class="fw-bold mb-1" style="font-size: 1.85rem;">Active Teaching Opportunities</h2>
-          <p class="text-muted mb-0">Latest verified BOM and tutoring positions</p>
-        </div>
-        <div class="d-flex gap-2">
-          <a href="{% url 'bom_jobs' %}" class="btn btn-outline-primary rounded-pill px-3 py-1 btn-sm">BOM Jobs</a>
-          <a href="{% url 'homeschooling_jobs' %}" class="btn btn-outline-secondary rounded-pill px-3 py-1 btn-sm">Homeschooling Jobs</a>
-        </div>
+      <div class="cs-section-heading cs-section-heading-centered">
+        <span class="cs-section-kicker">BUILT FOR YOUR SCHOOL DAY</span>
+        <h2>One workspace. Every academic need.</h2>
+        <p>Purpose-built tools for learners, teachers and school leaders.</p>
       </div>
 
-      <div class="jobs-listing-grid-new">
-        {% for job in featured_jobs|slice:":3" %}
-        <div class="job-listing-card-new">
-          <div class="job-listing-header-new">
-            <span class="job-listing-type-new">
-              {% if job.job_type == 'bom' %}BOM Teaching{% else %}Homeschooling{% endif %}
-            </span>
-            <span class="job-listing-location-new">
-              <i class="bi bi-geo-alt-fill text-danger"></i> {{ job.location }}
-            </span>
-          </div>
-          <h3 class="job-listing-title-new">{{ job.title }}</h3>
-          <p class="job-listing-school-new">{{ job.school_name }}</p>
-          <div class="small text-muted mb-3 flex-grow-1">
-            {{ job.description|truncatewords:20 }}
-          </div>
-          <div class="job-listing-footer-new">
-            <span class="job-listing-salary-new">{{ job.salary_range|default:"Competitive" }}</span>
-            <a href="{% if job.job_type == 'bom' %}{% url 'bom_jobs' %}{% else %}{% url 'homeschooling_jobs' %}{% endif %}" class="job-listing-apply-new">
-              Details <i class="bi bi-arrow-right-short"></i>
-            </a>
-          </div>
-        </div>
-        {% empty %}
-        <div class="col-12 text-center py-5 bg-light rounded-3 border">
-          <i class="bi bi-briefcase fs-1 text-muted mb-2 d-block"></i>
-          <h5 class="fw-bold text-dark">No Active Job Postings Listed Yet</h5>
-          <p class="text-muted small">Are you a school looking for teachers? Post your opening now.</p>
-          <a href="{% url 'post_job' %}" class="btn btn-primary rounded-pill px-4">Post a Job Opening</a>
-        </div>
-        {% endfor %}
+      <div class="cs-tools-grid">
+        <a href="{% url 'search_materials' %}" class="cs-tool-card cs-tool-featured">
+          <div class="cs-tool-card-head"><span class="cs-tool-icon"><i class="bi bi-journal-richtext"></i></span><span class="cs-tool-number">01</span></div>
+          <h3>Revision Library</h3><p>Notes, past papers and marking schemes organised for Kenyan curricula.</p>
+          <span class="cs-tool-link">Browse resources <i class="bi bi-arrow-right"></i></span>
+        </a>
+        <a href="{% url 'sow_generator' %}" class="cs-tool-card">
+          <div class="cs-tool-card-head"><span class="cs-tool-icon cs-tool-icon-gold"><i class="bi bi-calendar2-range"></i></span><span class="cs-tool-number">02</span></div>
+          <h3>Scheme of Work</h3><p>Generate polished term plans and lesson schedules in minutes.</p>
+          <span class="cs-tool-link">Create a scheme <i class="bi bi-arrow-right"></i></span>
+        </a>
+        <a href="{% url 'ai_assistant' %}" class="cs-tool-card">
+          <div class="cs-tool-card-head"><span class="cs-tool-icon cs-tool-icon-blue"><i class="bi bi-stars"></i></span><span class="cs-tool-number">03</span></div>
+          <h3>AI Study Assistant</h3><p>Explain topics, summarise notes and build practice questions.</p>
+          <span class="cs-tool-link">Start a conversation <i class="bi bi-arrow-right"></i></span>
+        </a>
+        <a href="{{ converter_home_url }}" class="cs-tool-card">
+          <div class="cs-tool-card-head"><span class="cs-tool-icon cs-tool-icon-coral"><i class="bi bi-file-earmark-arrow-up"></i></span><span class="cs-tool-number">04</span></div>
+          <h3>Document Studio</h3><p>Convert, merge, compress and prepare your teaching documents.</p>
+          <span class="cs-tool-link">Open document tools <i class="bi bi-arrow-right"></i></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       CTA FOR SCHOOLS AND TEACHERS
-       ============================================================ -->
-  <section class="py-5">
-    <div class="container text-center py-4">
-      <div class="p-5 bg-white rounded-4 border shadow-sm max-w-700 mx-auto">
-        <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-3 py-2 rounded-pill mb-3">Join CoreSynch Education</span>
-        <h2 class="display-6 fw-bold mb-3">Empower Your School &amp; Classroom</h2>
-        <p class="text-muted lead mb-4">Register your school for full-term curriculum access or sign up as an individual educator today.</p>
-        <div class="d-flex justify-content-center flex-wrap gap-3">
+  <section class="cs-jobs-section">
+    <div class="container">
+      <div class="cs-section-heading cs-section-heading-row">
+        <div><span class="cs-section-kicker">CAREER OPPORTUNITIES</span><h2>Teach where you can make a difference</h2></div>
+        <a href="{% url 'bom_jobs' %}" class="cs-outline-button">View all jobs <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="cs-jobs-layout">
+        <div class="cs-job-feature">
+          <div class="cs-job-feature-label"><i class="bi bi-briefcase-fill"></i> Featured vacancies</div>
+          <h3>Discover verified roles at schools across Kenya</h3>
+          <p>From BOM positions to tutoring and private school opportunities, find the role that matches your qualifications.</p>
+          <div class="cs-job-feature-actions">
+            <a href="{% url 'bom_jobs' %}" class="cs-job-feature-button">BOM jobs <i class="bi bi-arrow-right"></i></a>
+            <a href="{% url 'homeschooling_jobs' %}">Homeschooling</a>
+          </div>
+        </div>
+
+        <div class="cs-featured-jobs">
+          {% for job in featured_jobs|slice:":3" %}
+          <a href="{% if job.job_type == 'bom' %}{% url 'bom_jobs' %}{% else %}{% url 'homeschooling_jobs' %}{% endif %}" class="cs-job-row">
+            <span class="cs-job-logo">{{ job.school_name|slice:":1"|upper }}</span>
+            <span class="cs-job-copy"><strong>{{ job.title }}</strong><small>{{ job.school_name }} <span>&middot;</span> {{ job.location }}</small></span>
+            <span class="cs-job-meta"><span>{% if job.job_type == 'bom' %}BOM{% else %}Tutoring{% endif %}</span><i class="bi bi-arrow-up-right"></i></span>
+          </a>
+          {% empty %}
+          <div class="cs-job-empty"><i class="bi bi-briefcase"></i><div><strong>No vacancies published yet</strong><span>Schools can post verified openings from the jobs page.</span></div></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-register-section">
+    <div class="container">
+      <div class="cs-register-panel">
+        <div class="cs-register-pattern" aria-hidden="true"></div>
+        <div class="cs-register-copy">
+          <span>FOR SCHOOLS &amp; INDIVIDUALS</span>
+          <h2>Turn ambition into daily progress.</h2>
+          <p>Create a free account and keep your learning resources, lesson plans and school tools together.</p>
+        </div>
+        <div class="cs-register-actions">
           {% if user.is_authenticated %}
-          <a href="{% url 'user_dashboard' %}" class="btn-saas-primary">
-            <i class="bi bi-speedometer2"></i> Access Dashboard
-          </a>
+          <a href="{% url 'user_dashboard' %}" class="cs-register-primary">Open dashboard <i class="bi bi-arrow-right"></i></a>
           {% else %}
-          <a href="{% url 'school_register' %}" class="btn-saas-primary">
-            <i class="bi bi-building-add"></i> Register a School
-          </a>
-          <a href="{% url 'user_register' %}" class="btn-saas-secondary">
-            <i class="bi bi-person"></i> Register as Teacher / Student
-          </a>
+          <a href="{% url 'school_register' %}" class="cs-register-primary">Register a school <i class="bi bi-arrow-right"></i></a>
+          <a href="{% url 'user_register' %}" class="cs-register-secondary">Join as teacher or learner</a>
           {% endif %}
         </div>
       </div>

@@ -5,28 +5,40 @@
 
 {% block extra_head %}
 <style>
-    .sow-page{--sow-ink:#14213d;--sow-muted:#66758b;--sow-line:#e4eaf2;--sow-blue:#3157d5;color:var(--sow-ink)}
-    .sow-page .sow-shell{max-width:1180px}
-    .sow-page .sow-hero{position:relative;overflow:hidden;padding:clamp(1.5rem,4vw,3rem);border-radius:28px;color:#fff;background:radial-gradient(circle at 88% 12%,rgba(66,206,190,.25),transparent 30%),linear-gradient(125deg,#14213d,#233d72 60%,#3157d5);box-shadow:0 24px 60px rgba(26,48,92,.18)}
-    .sow-page .sow-hero h1{font-weight:850;letter-spacing:-.045em;font-size:clamp(2rem,4vw,3.3rem)}
-    .sow-page .sow-hero p{color:rgba(255,255,255,.76);max-width:560px}
-    .sow-page .sow-eyebrow{text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:.7rem;color:#b9f4e9}
-    .sow-page .sow-hero-icon{width:68px;height:68px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);border-radius:21px;background:rgba(255,255,255,.11);font-size:1.8rem}
-    .sow-page .sow-stat{min-width:150px;padding:1rem 1.2rem;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);border-radius:18px}
-    .sow-page .sow-stat strong{display:block;font-size:1.35rem}.sow-page .sow-stat span{display:block;color:rgba(255,255,255,.68);font-size:.76rem;margin-top:.25rem}
-    .sow-page .sow-panel{background:#fff;border:1px solid var(--sow-line);border-radius:24px;box-shadow:0 16px 42px rgba(23,42,76,.06)}
-    .sow-page .sow-tabs{display:flex;gap:.5rem;padding:.4rem;background:#f1f4f9;border-radius:16px}
-    .sow-page .sow-tabs .nav-link{border-radius:12px!important;color:#66758b;padding:.75rem 1.15rem;font-weight:750}
-    .sow-page .sow-tabs .nav-link.active{background:#fff!important;color:var(--sow-blue)!important;box-shadow:0 3px 12px rgba(22,39,71,.1)}
-    .sow-page .sow-filter{padding:1rem;background:#f7f9fc;border:1px solid var(--sow-line);border-radius:18px}
-    .sow-page .sow-filter .form-control,.sow-page .sow-filter .saas-select{min-height:48px;border-radius:12px!important;border:1px solid #dfe6ef;background-color:#fff}
-    .sow-page .sow-scheme-card{height:100%;border:1px solid var(--sow-line);border-radius:20px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-    .sow-page .sow-scheme-card:hover{transform:translateY(-4px);border-color:#b8c8f4;box-shadow:0 18px 34px rgba(26,48,92,.1)!important}
-    .sow-page .sow-subject-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:15px;background:#edf2ff;color:var(--sow-blue);font-size:1.2rem}
-    .sow-page .sow-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .65rem;border-radius:9px;background:#f3f6fa;color:#526177;font-size:.72rem;font-weight:750}
+    .sow-page{--sow-ink:#17243d;--sow-muted:#718096;--sow-line:#e5ebe8;--sow-blue:#4059d8;--sow-teal:#38b69a;color:var(--sow-ink);background:linear-gradient(180deg,#f7faf8 0,#fff 520px)}
+    .sow-page .sow-shell{max-width:1240px}
+    .sow-page .sow-hero{position:relative;isolation:isolate;overflow:hidden;min-height:300px;padding:clamp(1.6rem,4.5vw,3.2rem);border:1px solid rgba(255,255,255,.15);border-radius:30px;color:#fff!important;background:radial-gradient(ellipse at 82% 18%,rgba(95,221,190,.27),transparent 27%),radial-gradient(ellipse at 97% 95%,rgba(238,170,112,.2),transparent 28%),linear-gradient(125deg,#172745 0,#283f75 58%,#4059d8 100%);box-shadow:0 24px 58px rgba(30,52,93,.17)}
+    .sow-page .sow-hero h1{max-width:640px;margin:0;color:#fff!important;font-size:clamp(2.2rem,5vw,3.65rem);font-weight:850;letter-spacing:-.055em;line-height:1.02}
+    .sow-page .sow-hero p{max-width:570px;color:rgba(255,255,255,.82)!important;font-size:clamp(.94rem,1.7vw,1.08rem);line-height:1.65}
+    .sow-page .sow-eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .75rem;border:1px solid rgba(185,244,233,.28);border-radius:999px;background:rgba(185,244,233,.1);color:#c5f7ea!important;text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:.69rem}
+    .sow-page .sow-hero-art{position:absolute;z-index:-1;right:4%;top:50%;width:255px;height:255px;transform:translateY(-50%);border:1px solid rgba(255,255,255,.15);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.11) 0 43%,transparent 44% 57%,rgba(255,255,255,.12) 58% 59%,transparent 60%);display:grid;place-items:center}
+    .sow-page .sow-paper{position:relative;width:138px;height:178px;padding:20px 17px;border:6px solid rgba(255,255,255,.92);border-radius:14px;background:#fff;color:var(--sow-blue);box-shadow:0 22px 40px rgba(9,22,49,.24);transform:rotate(7deg)}
+    .sow-page .sow-paper::before{content:"";position:absolute;right:12px;top:-6px;width:34px;height:27px;border-radius:0 0 8px 8px;background:#42c4a4}
+    .sow-page .sow-paper i{position:relative;z-index:1;font-size:1.45rem}
+    .sow-page .sow-paper-line{height:6px;margin-top:12px;border-radius:99px;background:#dce4f6}
+    .sow-page .sow-paper-line.short{width:64%}
+    .sow-page .sow-stat-row{display:flex;flex-wrap:wrap;gap:.65rem}
+    .sow-page .sow-stat{min-width:145px;padding:.82rem 1rem;border:1px solid rgba(255,255,255,.21);background:rgba(255,255,255,.1);border-radius:16px;backdrop-filter:blur(8px)}
+    .sow-page .sow-stat strong{display:block;color:#fff;font-size:1.3rem;line-height:1.2}.sow-page .sow-stat span{display:block;margin-top:.25rem;color:rgba(255,255,255,.73);font-size:.74rem}
+    .sow-page .sow-hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+    .sow-page .sow-hero-actions .btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:750}
+    .sow-page .sow-panel{background:#fff;border:1px solid var(--sow-line);border-radius:25px;box-shadow:0 18px 44px rgba(23,42,76,.055)}
+    .sow-page .sow-library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+    .sow-page .sow-library-heading h2{margin:0;color:var(--sow-ink);font-size:1.35rem;font-weight:820;letter-spacing:-.035em}
+    .sow-page .sow-library-heading p{margin:.35rem 0 0;color:var(--sow-muted);font-size:.86rem}
+    .sow-page .sow-result-count{display:inline-flex;align-items:center;gap:.4rem;padding:.48rem .7rem;border-radius:999px;background:#eef8f4;color:#277964;font-size:.74rem;font-weight:750;white-space:nowrap}
+    .sow-page .sow-tabs{display:flex;gap:.45rem;padding:.4rem;background:#f2f5f4;border-radius:16px}
+    .sow-page .sow-tabs .nav-link{border-radius:12px!important;color:#6b798b!important;padding:.72rem 1.05rem;font-weight:750}
+    .sow-page .sow-tabs .nav-link.active{background:#fff!important;color:var(--sow-blue)!important;box-shadow:0 4px 14px rgba(22,39,71,.1)}
+    .sow-page .sow-filter{padding:1rem;background:linear-gradient(135deg,#f6f9f8,#f7f8fd);border:1px solid var(--sow-line);border-radius:18px}
+    .sow-page .sow-filter .form-control,.sow-page .sow-filter .saas-select{min-height:48px;border-radius:12px!important;border:1px solid #dfe6e2;background-color:#fff}
+    .sow-page .sow-scheme-card{height:100%;overflow:hidden;border:1px solid var(--sow-line);border-radius:20px;background:linear-gradient(160deg,#fff 0%,#fff 70%,#f8faf9 100%);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+    .sow-page .sow-scheme-card:hover{transform:translateY(-4px);border-color:#becbf4;box-shadow:0 18px 34px rgba(26,48,92,.1)!important}
+    .sow-page .sow-subject-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1px solid #e0e8ff;border-radius:15px;background:linear-gradient(145deg,#eef2ff,#e9f8f3);color:var(--sow-blue);font-size:1.2rem}
+    .sow-page .sow-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .67rem;border:1px solid #e8edea;border-radius:9px;background:#f7f9f8;color:#526177;font-size:.72rem;font-weight:750}
     .sow-page .sow-download{background:var(--sow-blue);border-color:var(--sow-blue);box-shadow:0 7px 15px rgba(49,87,213,.2)}
     .sow-page .sow-upload-zone{border:1px dashed #b9c6d8;border-radius:18px;background:#f8faff}
-    @media(max-width:767.98px){.sow-page .sow-stat{min-width:calc(50% - .5rem);flex:1}.sow-page .sow-hero-icon{display:none}.sow-page .sow-tabs .nav-link{padding:.65rem .8rem}}
+    @media(max-width:767.98px){.sow-page .sow-hero{min-height:0;padding:1.5rem;border-radius:23px}.sow-page .sow-hero-art{right:-105px;top:auto;bottom:-112px;width:220px;height:220px;transform:none;opacity:.42}.sow-page .sow-paper{transform:scale(.8) rotate(7deg)}.sow-page .sow-stat{min-width:calc(50% - .4rem);flex:1}.sow-page .sow-tabs .nav-link{padding:.65rem .8rem}.sow-page .sow-library-heading{align-items:flex-start;flex-direction:column}}
 </style>
 {% endblock %}
 
@@ -44,23 +56,28 @@
             </nav>
 
             <section class="sow-hero mb-4">
-                <div class="d-flex align-items-start justify-content-between gap-4 position-relative" style="z-index:1;">
-                    <div>
-                        <div class="sow-eyebrow mb-3"><i class="bi bi-stars"></i> Teaching resources</div>
-                        <h1 class="mb-2">Schemes of Work</h1>
-                        <p class="mb-4">Find curriculum-ready plans, personalize the cover details, and download an editable Word document.</p>
-                        <div class="d-flex flex-wrap gap-2">
-                            <div class="sow-stat"><strong>{{ total_schemes_count }}</strong><span>Published schemes</span></div>
-                            <div class="sow-stat"><strong>DOCX</strong><span>Editable format</span></div>
-                        </div>
+                <div class="position-relative" style="z-index:1;">
+                    <div class="sow-eyebrow mb-3"><i class="bi bi-stars"></i> Planning made practical</div>
+                    <h1 class="mb-2">A clearer plan<br>for every class.</h1>
+                    <p class="mb-3">Find curriculum-ready schemes, personalize the cover details, and download an editable Word document.</p>
+                    <div class="sow-stat-row">
+                        <div class="sow-stat"><strong>{{ total_schemes_count }}</strong><span>Published schemes</span></div>
+                        <div class="sow-stat"><strong>{{ schemes|length }}</strong><span>Matching your view</span></div>
                     </div>
-                    <div class="sow-hero-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+                    <div class="sow-hero-actions">
+                        <a class="btn btn-light text-primary px-3" href="#scheme-library"><i class="bi bi-journal-check me-2"></i>Browse schemes</a>
+                        {% if user.is_authenticated and user.is_staff %}
+                        <a class="btn btn-outline-light px-3" href="?tab=upload#upload-pane"><i class="bi bi-cloud-arrow-up me-2"></i>Upload a scheme</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="sow-hero-art" aria-hidden="true">
+                    <div class="sow-paper"><i class="bi bi-calendar2-week-fill"></i><div class="sow-paper-line"></div><div class="sow-paper-line"></div><div class="sow-paper-line short"></div><div class="sow-paper-line"></div><div class="sow-paper-line short"></div></div>
                 </div>
             </section>
 
-            <div class="sow-panel p-3 p-md-4 p-lg-5">
+            <div class="sow-panel p-3 p-md-4 p-lg-5" id="scheme-library">
 
-                <!-- Header -->
                 <!-- Flash messages -->
                 {% if messages %}
                 {% for message in messages %}
@@ -70,6 +87,14 @@
                 </div>
                 {% endfor %}
                 {% endif %}
+
+                <div class="sow-library-heading">
+                    <div>
+                        <h2>Scheme library</h2>
+                        <p>Browse by class and term, then open a plan to download or track coverage.</p>
+                    </div>
+                    <span class="sow-result-count"><i class="bi bi-collection"></i>{{ schemes|length }} shown</span>
+                </div>
 
                 <!-- Tabs -->
                 <ul class="nav nav-pills justify-content-center mb-4 sow-tabs" role="tablist">

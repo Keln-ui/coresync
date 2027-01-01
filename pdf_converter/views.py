@@ -2046,6 +2046,8 @@ def search_materials(request):
             'marking_schemes_count': 0,
             'notes_count': 0,
             'top_subjects': [],
+            'subject_groups': [],
+            'class_groups': [],
         })
     
     query = request.GET.get('q', '').strip()
@@ -2096,15 +2098,55 @@ def search_materials(request):
     elif price_filter == 'paid':
         materials = materials.filter(is_free=False)
     
-    # Apply sorting
+    # Keep materials grouped by subject, then apply the selected sort within each group.
     if sort == 'newest':
-        materials = materials.order_by('-created_at')
+        materials = materials.order_by(
+            'subject__name', 'subject__class_ref__curriculum',
+            'subject__class_ref__name', '-created_at',
+        )
     elif sort == 'oldest':
-        materials = materials.order_by('created_at')
+        materials = materials.order_by(
+            'subject__name', 'subject__class_ref__curriculum',
+            'subject__class_ref__name', 'created_at',
+        )
     elif sort == 'popular':
-        materials = materials.order_by('-download_count')
+        materials = materials.order_by(
+            'subject__name', 'subject__class_ref__curriculum',
+            'subject__class_ref__name', '-download_count',
+        )
     elif sort == 'title':
-        materials = materials.order_by('title')
+        materials = materials.order_by(
+            'subject__name', 'subject__class_ref__curriculum',
+            'subject__class_ref__name', 'title',
+        )
+    else:
+        materials = materials.order_by(
+            'subject__name', 'subject__class_ref__curriculum',
+            'subject__class_ref__name', '-created_at',
+        )
+
+    subject_groups = materials.order_by().values(
+        'subject_id',
+        'subject__name',
+        'subject__class_ref__name',
+        'subject__class_ref__curriculum',
+    ).annotate(material_count=Count('id')).order_by(
+        'subject__name',
+        'subject__class_ref__curriculum',
+        'subject__class_ref__name',
+    )
+    class_groups = materials.order_by().filter(
+        subject__class_ref__isnull=False,
+    ).values(
+        'subject__class_ref_id',
+        'subject__class_ref__name',
+        'subject__class_ref__curriculum',
+        'subject__class_ref__level',
+    ).annotate(material_count=Count('id')).order_by(
+        'subject__class_ref__curriculum',
+        'subject__class_ref__level',
+        'subject__class_ref__name',
+    )
     
     # Safe counts and filter options
     material_types = getattr(RevisionMaterial, 'MATERIAL_TYPES', [])
@@ -2158,6 +2200,8 @@ def search_materials(request):
         'marking_schemes_count': marking_schemes_count,
         'notes_count': notes_count,
         'top_subjects': top_subjects,
+        'subject_groups': subject_groups,
+        'class_groups': class_groups,
     }
     return render(request, 'search.html', context)
 
