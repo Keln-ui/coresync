@@ -81,7 +81,7 @@
               <i class="bi bi-arrow-up-right text-muted"></i>
             </a>
           </div>
-          
+
           <div class="workspace-footnote">
             <i class="bi bi-shield-check text-success"></i> Secure 256-bit processing &middot; Instant auto-deletion
           </div>
@@ -175,7 +175,7 @@
               </div>
               <h4 class="result-success-title-new">Conversion Complete!</h4>
               <p class="result-success-text-new">Processed <strong id="resultPages">-</strong> pages<span id="costText"> &middot; Total: <strong>KSH <span id="resultCost">-</span></strong></span></p>
-              
+
               <div class="d-flex justify-content-center gap-2">
                 <a id="downloadBtn" href="#" download class="btn-download-new" style="display:none;">
                   <i class="bi bi-download"></i> Download Converted File
@@ -277,9 +277,9 @@
           <!-- Dynamic Options Panel -->
           <div class="pdf-form-row-new pdf-options-row-new p-3 bg-light rounded-3 border" id="pdfOptionsRow" style="display:none;">
             <label class="pdf-form-label-new mb-2"><i class="bi bi-sliders me-1"></i> Configure Tool Settings</label>
-            
+
             <input type="text" class="pdf-form-input-new mb-2" id="pageRangeInput" name="page_range" placeholder="e.g. 1-3, 5, 8" style="display:none;">
-            
+
             <select class="pdf-form-select-new mb-2" id="rotationInput" name="rotation" style="display:none;">
               <option value="90">Rotate 90° Clockwise</option>
               <option value="180">Rotate 180° Upside Down</option>
@@ -287,13 +287,13 @@
             </select>
 
             <input type="text" class="pdf-form-input-new mb-2" id="watermarkInput" name="watermark_text" placeholder="Watermark text (e.g. CONFIDENTIAL)" style="display:none;">
-            
+
             <input type="password" class="pdf-form-input-new mb-2" id="passwordInput" name="password" placeholder="Enter password (minimum 4 characters)" style="display:none;">
-            
+
             <input type="number" class="pdf-form-input-new mb-2" id="scaleInput" name="scale" placeholder="Scale % (e.g. 75 for 75%)" style="display:none;" min="1" max="200">
-            
+
             <input type="text" class="pdf-form-input-new mb-2" id="cropBoxInput" name="crop_box" placeholder="Crop coordinates: left,bottom,right,top (e.g. 50,50,450,700)" style="display:none;">
-            
+
             <input type="text" class="pdf-form-input-new mb-2" id="pageOrderInput" name="page_order" placeholder="Desired page order, e.g. 3,1,2,4" style="display:none;">
           </div>
 
@@ -363,7 +363,7 @@ function handleFile(file) {
     const estC = document.getElementById('estimatedCost');
     if (estP) estP.textContent = pages;
     if (estC) estC.textContent = (pages * 2).toFixed(2);
-    
+
     const isImage = /\.(png|jpe?g|bmp|gif|tiff?|webp)$/i.test(file.name);
     if (outputFormat) {
         Array.from(outputFormat.options).forEach((option) => {
@@ -422,11 +422,11 @@ async function convertPdf() {
             const downloadBtn = document.getElementById('downloadBtn');
             const payBtn = document.getElementById('payBtn');
             const costText = document.getElementById('costText');
-            
+
             downloadBtn.href = d.download_url;
             downloadBtn.download = d.filename;
             downloadBtn.textContent = 'Download ' + name;
-            
+
             if (!d.payment_required) {
                 downloadBtn.style.display = 'inline-flex';
                 payBtn.style.display = 'none';
@@ -439,7 +439,7 @@ async function convertPdf() {
                 if (costText) costText.style.display = 'inline';
                 document.getElementById('resultCost').textContent = d.total_cost;
             }
-            
+
             document.getElementById('resultPages').textContent = d.page_count;
             resultContainer.style.display = 'block';
         } else {
@@ -522,13 +522,13 @@ function updatePdfToolInputs() {
             pdfToolFiles.dispatchEvent(new Event('change'));
         }
     }
-    
+
     const toolsWithOptions = ['split', 'rotate', 'watermark', 'unlock', 'protect', 'resize', 'crop', 'organize', 'page_remover', 'extract_pages'];
     const optionsRow = document.getElementById('pdfOptionsRow');
     if (optionsRow) {
         optionsRow.style.display = toolsWithOptions.includes(tool) ? 'block' : 'none';
     }
-    
+
     if (pageRangeInput) pageRangeInput.style.display = (tool === 'split' || tool === 'page_remover' || tool === 'extract_pages') ? 'block' : 'none';
     if (rotationInput) rotationInput.style.display = tool === 'rotate' ? 'block' : 'none';
     if (watermarkInput) watermarkInput.style.display = tool === 'watermark' ? 'block' : 'none';
