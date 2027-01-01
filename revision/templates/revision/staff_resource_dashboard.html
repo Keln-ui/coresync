@@ -58,6 +58,26 @@
         </div>
     </section>
 
+    <section class="hub-card mb-4" aria-labelledby="library-structure-heading">
+        <div class="d-flex align-items-start justify-content-between flex-wrap gap-3">
+            <div>
+                <h2 id="library-structure-heading" class="h5 fw-bold mb-1">Set up the library</h2>
+                <p class="hub-muted mb-0">Create class folders and add subjects before uploading resources for them.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary rounded-pill px-3" href="{% url 'admin:revision_class_add' %}">
+                    <i class="bi bi-plus-lg me-1"></i> Create class
+                </a>
+                <a class="btn btn-outline-primary rounded-pill px-3" href="{% url 'admin:revision_class_changelist' %}">
+                    <i class="bi bi-folder2-open me-1"></i> Manage classes
+                </a>
+                <a class="btn btn-outline-secondary rounded-pill px-3" href="{% url 'admin:revision_subject_changelist' %}">
+                    <i class="bi bi-book me-1"></i> Manage subjects
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section class="row g-3">
         <div class="col-lg-6">
             <div class="hub-card">

@@ -2047,6 +2047,7 @@ def search_materials(request):
             'notes_count': 0,
             'top_subjects': [],
             'subject_groups': [],
+            'class_groups': [],
         })
     
     query = request.GET.get('q', '').strip()
@@ -2134,6 +2135,18 @@ def search_materials(request):
         'subject__class_ref__curriculum',
         'subject__class_ref__name',
     )
+    class_groups = materials.order_by().filter(
+        subject__class_ref__isnull=False,
+    ).values(
+        'subject__class_ref_id',
+        'subject__class_ref__name',
+        'subject__class_ref__curriculum',
+        'subject__class_ref__level',
+    ).annotate(material_count=Count('id')).order_by(
+        'subject__class_ref__curriculum',
+        'subject__class_ref__level',
+        'subject__class_ref__name',
+    )
     
     # Safe counts and filter options
     material_types = getattr(RevisionMaterial, 'MATERIAL_TYPES', [])
@@ -2188,6 +2201,7 @@ def search_materials(request):
         'notes_count': notes_count,
         'top_subjects': top_subjects,
         'subject_groups': subject_groups,
+        'class_groups': class_groups,
     }
     return render(request, 'search.html', context)
 

@@ -275,7 +275,40 @@
 
         <!-- Material Cards Grid -->
         {% if results %}
-        {% if not query and not selected_type and not selected_subject and not selected_term and not selected_year and not selected_price %}
+        {% if not query and not selected_type and not selected_class and not selected_subject and not selected_term and not selected_year and not selected_price %}
+        {% if class_groups %}
+        <section class="rev-directory-section" aria-labelledby="browse-by-class">
+            <div class="rev-directory-title">
+                <div>
+                    <h4 id="browse-by-class">Browse by Class</h4>
+                    <p>Open a class folder to see all its revision materials</p>
+                </div>
+                <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+            </div>
+            <div class="row g-3 rev-subject-directory">
+                {% for class_group in class_groups %}
+                <div class="col-xl-3 col-md-4 col-sm-6">
+                    <a class="rev-subject-folder-card" href="{% url 'search_materials' %}?class={{ class_group.subject__class_ref_id }}">
+                        <div class="rev-subject-heading-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                        <h4>{{ class_group.subject__class_ref__name }}</h4>
+                        <p class="rev-subject-class">{% if class_group.subject__class_ref__curriculum == 'cbe' %}CBC{% else %}8-4-4{% endif %}</p>
+                        <span class="rev-subject-resource-count">{{ class_group.material_count }} resource{% if class_group.material_count != 1 %}s{% endif %}</span>
+                        <span class="rev-subject-folder-action">Open class folder <i class="bi bi-arrow-right"></i></span>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="rev-directory-section" aria-labelledby="browse-by-subject">
+            <div class="rev-directory-title">
+                <div>
+                    <h4 id="browse-by-subject">Browse by Subject</h4>
+                    <p>Choose a subject to open its Notes and Revision folders</p>
+                </div>
+                <i class="bi bi-book-half" aria-hidden="true"></i>
+            </div>
         <div class="row g-3 rev-subject-directory">
             {% for subject_group in subject_groups %}
             <div class="col-xl-3 col-md-4 col-sm-6">
@@ -291,6 +324,7 @@
             </div>
             {% endfor %}
         </div>
+        </section>
         {% else %}
         {% regroup results by subject as result_subject_groups %}
         {% for subject_group in result_subject_groups %}

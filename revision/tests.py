@@ -60,6 +60,9 @@ class StaffResourceUploadTests(TestCase):
         self.assertContains(response, 'Upload Marking Schemes')
         self.assertContains(response, 'Upload Scheme of Work')
         self.assertContains(response, 'Bulk ZIP Upload')
+        self.assertContains(response, reverse('admin:revision_class_add'))
+        self.assertContains(response, reverse('admin:revision_class_changelist'))
+        self.assertContains(response, reverse('admin:revision_subject_changelist'))
 
     def test_staff_can_upload_revision_material(self):
         response = self.client.post(
@@ -334,6 +337,39 @@ class StaffResourceUploadTests(TestCase):
 
 
 class RevisionLibrarySubjectGroupingTests(TestCase):
+    def test_class_folder_shows_all_class_materials(self):
+        school_class = Class.objects.create(
+            name='Grade 8',
+            curriculum='cbe',
+            level='secondary',
+        )
+        science = Subject.objects.create(class_ref=school_class, name='Science')
+        mathematics = Subject.objects.create(class_ref=school_class, name='Mathematics')
+        RevisionMaterial.objects.create(
+            subject=science,
+            title='Science Notes',
+            material_type='notes',
+        )
+        RevisionMaterial.objects.create(
+            subject=mathematics,
+            title='Mathematics Past Paper',
+            material_type='past_paper',
+        )
+
+        dashboard = self.client.get(reverse('search_materials'))
+        self.assertContains(dashboard, 'Browse by Class')
+        self.assertContains(dashboard, f'?class={school_class.pk}')
+        self.assertContains(dashboard, 'Open class folder')
+
+        class_resources = self.client.get(
+            reverse('search_materials'),
+            {'class': school_class.pk},
+        )
+        self.assertEqual(class_resources.status_code, 200)
+        self.assertContains(class_resources, 'Science Notes')
+        self.assertContains(class_resources, 'Mathematics Past Paper')
+        self.assertNotContains(class_resources, 'Open class folder')
+
     def test_materials_are_grouped_by_subject_and_sorted_within_groups(self):
         school_class = Class.objects.create(
             name='Form 2',

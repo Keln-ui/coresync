@@ -4166,6 +4166,242 @@ a:hover {
     linear-gradient(115deg, #315df5 0%, #5b65cd 58%, #7c66b6 100%);
 }
 
+/* Document converter homepage refresh */
+.converter-home .converter-hero {
+  padding: clamp(3.5rem, 7vw, 6.25rem) 0 clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 0;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(60, 202, 177, 0.2), transparent 26%),
+    radial-gradient(ellipse at 12% 100%, rgba(99, 102, 241, 0.2), transparent 33%),
+    linear-gradient(125deg, #111e37 0%, #1a3152 54%, #284d70 100%);
+}
+
+.converter-home .converter-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  content: "";
+  mask-image: linear-gradient(90deg, transparent, #000 48%, transparent);
+  pointer-events: none;
+}
+
+.converter-home .home-hero-glow-one {
+  background: rgba(67, 206, 178, 0.27);
+}
+
+.converter-home .home-hero-glow-two {
+  background: rgba(91, 112, 232, 0.28);
+}
+
+.converter-home .home-hero-grid {
+  position: relative;
+  z-index: 2;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.converter-home .home-eyebrow {
+  color: #b6f2e4;
+  background: rgba(124, 226, 204, 0.1);
+  border: 1px solid rgba(182, 242, 228, 0.2);
+}
+
+.converter-home .home-eyebrow span {
+  background: #5de0bc;
+  box-shadow: 0 0 0 4px rgba(93, 224, 188, 0.18);
+}
+
+.converter-home .home-hero-copy h1 {
+  color: #fff;
+  font-size: clamp(2.7rem, 5vw, 4.25rem);
+  letter-spacing: -0.055em;
+}
+
+.converter-home .home-hero-copy h1 span {
+  background: linear-gradient(100deg, #8ae8cc 5%, #b6ecbe 52%, #ffcf87 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.converter-home .home-hero-description {
+  color: #d0dbe7;
+  max-width: 570px;
+}
+
+.converter-home .home-button-primary {
+  color: #14213d;
+  background: #a7efd8;
+  box-shadow: 0 10px 24px rgba(81, 212, 177, 0.2);
+}
+
+.converter-home .home-button-primary:hover {
+  color: #14213d;
+  background: #c1f5e5;
+}
+
+.converter-home .home-button-secondary {
+  color: #edf4fb;
+  border-color: rgba(222, 235, 246, 0.24);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.converter-home .home-button-secondary:hover {
+  color: #fff;
+  border-color: rgba(222, 235, 246, 0.48);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.converter-home .home-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.converter-home .home-hero-stats div {
+  min-width: 0;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid rgba(224, 240, 249, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.converter-home .home-hero-stats div strong {
+  color: #fff;
+  font-size: 1.35rem;
+}
+
+.converter-home .home-hero-stats div span {
+  color: #bac9d8;
+  font-size: 0.72rem;
+}
+
+.converter-home .converter-preview {
+  border-color: rgba(255, 255, 255, 0.7);
+  border-radius: 23px;
+  box-shadow: 0 30px 70px rgba(4, 17, 34, 0.35);
+}
+
+.converter-home .converter-preview:hover {
+  transform: translateY(-4px) rotate(0.35deg);
+}
+
+.converter-home .converter-file-flow {
+  position: relative;
+  gap: 0.8rem;
+  border: 1px solid #e2e9ec;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(119, 208, 187, 0.2), transparent 34%),
+    linear-gradient(135deg, #f0faf6, #f0f2ff);
+}
+
+.converter-home .converter-file-card {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 0.5rem;
+  border: 1px solid rgba(220, 229, 237, 0.8);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 8px 20px rgba(39, 61, 91, 0.07);
+}
+
+.converter-home .converter-file-card strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.converter-home .converter-flow-arrow {
+  display: flex;
+  flex: 0 0 52px;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+}
+
+.converter-home .converter-flow-arrow svg {
+  display: block;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 5px 9px rgba(48, 91, 151, 0.2));
+}
+
+.converter-home .converter-section-new {
+  background:
+    radial-gradient(circle at 4% 14%, rgba(75, 181, 153, 0.07), transparent 23%),
+    #f8faf9;
+}
+
+.converter-home .converter-main-new,
+.converter-home .converter-sidebar-new {
+  border-color: #e3eae7;
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(24, 49, 73, 0.065);
+}
+
+.converter-home .converter-upload-new {
+  border-color: #b9d8ce;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(99, 204, 173, 0.09), transparent 46%),
+    #fff;
+}
+
+.converter-home .free-tool-card-new {
+  border-color: #e1e9e5;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(24, 49, 73, 0.06);
+}
+
+.converter-home .pdf-tools-section-new {
+  background:
+    radial-gradient(circle at 90% 12%, rgba(77, 102, 216, 0.06), transparent 22%),
+    #f3f6f5;
+}
+
+.converter-home .pdf-tools-wrapper-new {
+  border-color: #e1e9e5;
+  border-radius: 22px;
+  box-shadow: 0 16px 38px rgba(24, 49, 73, 0.07);
+}
+
+@media (max-width: 991px) {
+  .converter-home .home-hero-stats {
+    max-width: 590px;
+  }
+}
+
+@media (max-width: 575px) {
+  .converter-home .converter-hero {
+    padding: 2.7rem 0 2.35rem;
+  }
+
+  .converter-home .home-hero-copy h1 {
+    font-size: clamp(2.5rem, 11vw, 3.2rem);
+  }
+
+  .converter-home .home-hero-stats {
+    gap: 0.5rem;
+  }
+
+  .converter-home .home-hero-stats div {
+    padding: 0.7rem;
+  }
+
+  .converter-home .home-hero-stats div strong {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .converter-home .home-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ── Revision Library Dashboard ── */
 .rev-library-page {
   --rev-ink: #172f49;
@@ -4691,6 +4927,37 @@ a:hover {
 
 .rev-subject-group {
   margin-bottom: 34px;
+}
+
+.rev-directory-section {
+  margin-bottom: 32px;
+}
+
+.rev-directory-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6eae8;
+}
+
+.rev-directory-title h4 {
+  margin: 0;
+  color: var(--rev-ink);
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+
+.rev-directory-title p {
+  margin: 4px 0 0;
+  color: #788697;
+  font-size: 0.78rem;
+}
+
+.rev-directory-title > i {
+  color: var(--rev-blue);
+  font-size: 1.3rem;
 }
 
 .rev-subject-folder-card {
