@@ -331,3 +331,75 @@ class StaffResourceUploadTests(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn('missing or invalid filename', str(form.errors))
         self.assertEqual(RevisionMaterial.objects.count(), 0)
+
+
+class RevisionLibrarySubjectGroupingTests(TestCase):
+    def test_materials_are_grouped_by_subject_and_sorted_within_groups(self):
+        school_class = Class.objects.create(
+            name='Form 2',
+            curriculum='844',
+            level='secondary',
+        )
+        biology = Subject.objects.create(class_ref=school_class, name='Biology')
+        mathematics = Subject.objects.create(class_ref=school_class, name='Mathematics')
+        RevisionMaterial.objects.create(subject=biology, title='Zebra Notes')
+        RevisionMaterial.objects.create(subject=biology, title='Apple Notes')
+        RevisionMaterial.objects.create(subject=mathematics, title='Algebra Notes')
+
+        response = self.client.get(
+            reverse('search_materials'),
+            {'type': 'notes', 'sort': 'title'},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        content = response.content.decode()
+        biology_section = content.index('<h4 id="subject-group-1">Biology</h4>')
+        mathematics_section = content.index('<h4 id="subject-group-2">Mathematics</h4>')
+        apple_notes = content.index('Apple Notes')
+        zebra_notes = content.index('Zebra Notes')
+        algebra_notes = content.index('Algebra Notes')
+        self.assertLess(biology_section, mathematics_section)
+        self.assertLess(biology_section, apple_notes)
+        self.assertLess(apple_notes, zebra_notes)
+        self.assertLess(zebra_notes, mathematics_section)
+        self.assertLess(mathematics_section, algebra_notes)
+
+    def test_subject_opens_notes_and_revision_folders(self):
+        school_class = Class.objects.create(
+            name='Form 3',
+            curriculum='844',
+            level='secondary',
+        )
+        subject = Subject.objects.create(class_ref=school_class, name='Chemistry')
+        RevisionMaterial.objects.create(
+            subject=subject,
+            title='Chemistry Notes',
+            material_type='notes',
+        )
+        RevisionMaterial.objects.create(
+            subject=subject,
+            title='Chemistry Past Paper',
+            material_type='past_paper',
+        )
+
+        dashboard = self.client.get(reverse('search_materials'))
+        self.assertContains(
+            dashboard,
+            reverse('subject_materials', args=[subject.pk]),
+        )
+        self.assertContains(dashboard, 'Open subject folders')
+        self.assertNotContains(dashboard, 'Chemistry Notes')
+
+        subject_url = reverse('subject_materials', args=[subject.pk])
+        folders = self.client.get(subject_url)
+        self.assertContains(folders, '?folder=notes')
+        self.assertContains(folders, '?folder=revision')
+        self.assertNotContains(folders, 'Chemistry Notes')
+
+        notes = self.client.get(subject_url, {'folder': 'notes'})
+        self.assertContains(notes, 'Chemistry Notes')
+        self.assertNotContains(notes, 'Chemistry Past Paper')
+
+        revision = self.client.get(subject_url, {'folder': 'revision'})
+        self.assertContains(revision, 'Chemistry Past Paper')
+        self.assertNotContains(revision, 'Chemistry Notes')

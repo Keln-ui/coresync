@@ -5,8 +5,13 @@
 {% block heading %}{{ subject.name }}{% endblock %}
 
 {% block breadcrumb %}
+    {% if subject.class_ref %}
     <li class="breadcrumb-item"><a href="{% url 'class_subjects' subject.class_ref.id %}" style="color: var(--primary); text-decoration: none;">{{ subject.class_ref.name }}</a></li>
+    {% else %}
+    <li class="breadcrumb-item"><a href="{% url 'browse_by_subject' %}" style="color: var(--primary); text-decoration: none;">All Subjects</a></li>
+    {% endif %}
     <li class="breadcrumb-item active" style="color: var(--gray-400);">{{ subject.name }}</li>
+    {% if folder %}<li class="breadcrumb-item active" style="color: var(--gray-400);">{{ folder_label }}</li>{% endif %}
 {% endblock %}
 
 {% block content_body %}
@@ -16,9 +21,13 @@
         <div>
             <h3 class="fw-bold mb-2" style="color: var(--dark);">{{ subject.name }}</h3>
             <div class="d-flex gap-2 flex-wrap">
+                {% if subject.class_ref %}
                 <span class="revision-badge cbe">{{ subject.class_ref.get_curriculum_display }}</span>
                 <span class="revision-badge f844">{{ subject.class_ref.get_level_display }}</span>
                 <span class="revision-badge muted"><i class="bi bi-people"></i> {{ subject.class_ref.name }}</span>
+                {% else %}
+                <span class="revision-badge muted">General subject</span>
+                {% endif %}
             </div>
             {% if subject.description %}
                 <p class="text-muted mb-0 mt-2" style="line-height: 1.7;">{{ subject.description }}</p>
@@ -27,7 +36,44 @@
     </div>
 </div>
 
-{% if materials_by_type %}
+{% if not folder %}
+<div class="revision-section animate-fade-in">
+    <div class="revision-section-header">
+        <div class="revision-section-icon purple"><i class="bi bi-folder2-open"></i></div>
+        <h3 class="revision-section-title">Choose a folder</h3>
+    </div>
+
+    <div class="revision-card-grid">
+        <a href="?folder=notes" class="revision-card" aria-label="Open {{ subject.name }} notes">
+            <div class="revision-card-header">
+                <div class="revision-card-icon"><i class="bi bi-journal-text"></i></div>
+                <div style="min-width: 0; flex: 1;">
+                    <div class="revision-card-title">Notes</div>
+                    <div class="revision-card-subtitle">Study notes and learning guides</div>
+                </div>
+                <i class="bi bi-chevron-right text-primary"></i>
+            </div>
+            <div class="revision-card-footer">
+                <span class="revision-badge type"><i class="bi bi-file-earmark-text"></i> {{ notes_count }} item{% if notes_count != 1 %}s{% endif %}</span>
+            </div>
+        </a>
+
+        <a href="?folder=revision" class="revision-card" aria-label="Open {{ subject.name }} revision materials">
+            <div class="revision-card-header">
+                <div class="revision-card-icon"><i class="bi bi-collection"></i></div>
+                <div style="min-width: 0; flex: 1;">
+                    <div class="revision-card-title">Revision</div>
+                    <div class="revision-card-subtitle">Past papers, marking schemes, syllabi, and more</div>
+                </div>
+                <i class="bi bi-chevron-right text-primary"></i>
+            </div>
+            <div class="revision-card-footer">
+                <span class="revision-badge type"><i class="bi bi-file-earmark"></i> {{ revision_count }} item{% if revision_count != 1 %}s{% endif %}</span>
+            </div>
+        </a>
+    </div>
+</div>
+{% elif materials_by_type %}
     {% for type_name, type_materials in materials_by_type.items %}
     <div class="revision-section animate-fade-in">
         <div class="revision-section-header">
@@ -108,15 +154,25 @@
 {% else %}
 <div class="revision-empty animate-fade-in">
     <div class="revision-empty-icon"><i class="bi bi-exclamation-triangle"></i></div>
-    <h6>No Materials Available</h6>
-    <p>No materials available for this subject yet. Please check back later.</p>
+    <h6>No {{ folder_label }} Available</h6>
+    <p>No {{ folder_label|lower }} materials are available for this subject yet.</p>
 </div>
 {% endif %}
 
 <div class="d-flex gap-2 mt-4 animate-fade-in">
+    {% if folder %}
+    <a href="{% url 'subject_materials' subject.id %}" class="revision-btn revision-btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to {{ subject.name }} folders
+    </a>
+    {% elif subject.class_ref %}
     <a href="{% url 'class_subjects' subject.class_ref.id %}" class="revision-btn revision-btn-secondary">
         <i class="bi bi-arrow-left"></i> Back to {{ subject.class_ref.name }}
     </a>
+    {% else %}
+    <a href="{% url 'browse_by_subject' %}" class="revision-btn revision-btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to subjects
+    </a>
+    {% endif %}
     <a href="{% url 'revision_home' %}" class="revision-btn revision-btn-primary">
         <i class="bi bi-house"></i> Revision Home
     </a>

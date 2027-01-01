@@ -315,9 +315,18 @@ def class_subjects(request, class_id):
 
 @revision_access_required
 def subject_materials(request, subject_id):
-    """View all materials for a specific subject"""
+    """Browse a subject's folders or the materials inside a selected folder."""
     subject = get_object_or_404(Subject, id=subject_id)
-    materials = RevisionMaterial.objects.filter(subject=subject).order_by('-created_at')
+    all_materials = RevisionMaterial.objects.filter(subject=subject)
+    notes_count = all_materials.filter(material_type='notes').count()
+    revision_count = all_materials.exclude(material_type='notes').count()
+    folder = request.GET.get('folder', '')
+    materials = all_materials.none()
+
+    if folder == 'notes':
+        materials = all_materials.filter(material_type='notes').order_by('-created_at')
+    elif folder == 'revision':
+        materials = all_materials.exclude(material_type='notes').order_by('-created_at')
     
     # Group materials by type
     materials_by_type = {}
@@ -331,6 +340,10 @@ def subject_materials(request, subject_id):
         'subject': subject,
         'materials': materials,
         'materials_by_type': materials_by_type,
+        'folder': folder if folder in ('notes', 'revision') else '',
+        'folder_label': 'Notes' if folder == 'notes' else 'Revision',
+        'notes_count': notes_count,
+        'revision_count': revision_count,
     }
     
     return render(request, 'revision/subject_materials.html', context)

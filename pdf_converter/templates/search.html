@@ -4,25 +4,45 @@
 
 {% block content %}
 <div class="rev-library-page">
-    <!-- ============================================================
-         HERO SECTION & STATS
-         ============================================================ -->
     <section class="rev-hero">
+        <div class="rev-hero-decoration rev-hero-decoration-one" aria-hidden="true"></div>
+        <div class="rev-hero-decoration rev-hero-decoration-two" aria-hidden="true"></div>
         <div class="container">
-            <div class="text-center mx-auto mb-4" style="max-width: 720px;">
-                <div class="rev-hero-badge">
-                    <i class="bi bi-mortarboard-fill"></i> Kenyan Curriculum Revision Hub
+            <div class="rev-hero-layout">
+                <div class="rev-hero-copy">
+                    <div class="rev-hero-badge">
+                        <i class="bi bi-mortarboard-fill"></i> Your Kenyan curriculum study hub
+                    </div>
+                    <h1>Make your next<br><span>study session count.</span></h1>
+                    <p>Find the right notes, past papers and marking schemes to help you learn with confidence.</p>
+
+                    <div class="rev-hero-highlights">
+                        <span><i class="bi bi-check-circle-fill"></i> CBC &amp; 8-4-4 resources</span>
+                        <span><i class="bi bi-lightning-charge-fill"></i> Search in seconds</span>
+                    </div>
                 </div>
-                <h1 class="display-6 fw-bold text-dark mb-2">
-                    Revision Library &amp; Past Papers
-                </h1>
-                <p class="text-muted lead fs-6 mb-0">
-                    Explore official KNEC examinations, verified marking schemes, subject revision notes, and CBC competency learning materials.
-                </p>
+
+                <div class="rev-hero-art" aria-hidden="true">
+                    <div class="rev-art-halo"></div>
+                    <div class="rev-art-sun"></div>
+                    <div class="rev-art-pencil"><span></span></div>
+                    <div class="rev-art-book rev-art-book-back"></div>
+                    <div class="rev-art-book rev-art-book-front">
+                        <div class="rev-art-book-spine"></div>
+                        <div class="rev-art-book-lines"><i></i><i></i><i></i></div>
+                        <span class="rev-art-book-mark"><i class="bi bi-bookmark-star-fill"></i></span>
+                    </div>
+                    <div class="rev-art-paper">
+                        <span></span><span></span><span></span><span></span>
+                        <b><i class="bi bi-check-lg"></i></b>
+                    </div>
+                    <div class="rev-art-spark rev-art-spark-one"><i class="bi bi-stars"></i></div>
+                    <div class="rev-art-spark rev-art-spark-two"><i class="bi bi-plus-lg"></i></div>
+                    <div class="rev-art-label"><i class="bi bi-patch-check-fill"></i> Ready to learn</div>
+                </div>
             </div>
 
-            <!-- Stats Strip -->
-            <div class="rev-stats-strip">
+            <div class="rev-stats-strip" aria-label="Library resource totals">
                 <div class="rev-stat-item">
                     <div class="rev-stat-icon indigo">
                         <i class="bi bi-collection-fill"></i>
@@ -64,8 +84,11 @@
                 </div>
             </div>
 
-            <!-- Quick Filter Chips -->
-            <div class="rev-filter-chips">
+            <div class="rev-filter-heading">
+                <span>Jump into a collection</span>
+                <small>Choose a resource type or curriculum</small>
+            </div>
+            <div class="rev-filter-chips" aria-label="Quick resource filters">
                 <a href="{% url 'search_materials' %}" class="rev-chip {% if not selected_type and not selected_price and not selected_curriculum %}active{% endif %}">
                     <i class="bi bi-grid-fill"></i> All Resources
                 </a>
@@ -89,8 +112,14 @@
                 </a>
             </div>
 
-            <!-- Search & Multi-Filter Box -->
-            <form method="GET" action="{% url 'search_materials' %}" class="rev-search-container">
+            <form method="GET" action="{% url 'search_materials' %}" class="rev-search-container" aria-label="Search and filter the revision library">
+                <div class="rev-search-panel-heading">
+                    <div>
+                        <span class="rev-search-kicker">FIND A RESOURCE</span>
+                        <h2>Search the library</h2>
+                    </div>
+                    <span class="rev-search-panel-icon"><i class="bi bi-sliders2"></i></span>
+                </div>
                 <!-- Search Bar -->
                 <div class="rev-search-input-wrap">
                     <i class="bi bi-search"></i>
@@ -217,7 +246,7 @@
          ============================================================ -->
     <div class="container py-5">
         <!-- Results Header -->
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div class="rev-results-heading d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
             <div>
                 <h3 class="fw-bold mb-1 text-dark" style="font-size: 1.45rem;">
                     {% if query %}
@@ -246,8 +275,35 @@
 
         <!-- Material Cards Grid -->
         {% if results %}
-        <div class="row g-4">
-            {% for material in results %}
+        {% if not query and not selected_type and not selected_subject and not selected_term and not selected_year and not selected_price %}
+        <div class="row g-3 rev-subject-directory">
+            {% for subject_group in subject_groups %}
+            <div class="col-xl-3 col-md-4 col-sm-6">
+                <a class="rev-subject-folder-card" href="{% url 'subject_materials' subject_group.subject_id %}">
+                    <div class="rev-subject-heading-icon"><i class="bi bi-book-half"></i></div>
+                    <h4>{{ subject_group.subject__name }}</h4>
+                    {% if subject_group.subject__class_ref__name %}
+                    <p class="rev-subject-class">{{ subject_group.subject__class_ref__name }}</p>
+                    {% endif %}
+                    <span class="rev-subject-resource-count">{{ subject_group.material_count }} resource{% if subject_group.material_count != 1 %}s{% endif %}</span>
+                    <span class="rev-subject-folder-action">Open subject folders <i class="bi bi-arrow-right"></i></span>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        {% regroup results by subject as result_subject_groups %}
+        {% for subject_group in result_subject_groups %}
+        <section class="rev-subject-group" aria-labelledby="subject-group-{{ forloop.counter }}">
+            <div class="rev-subject-heading">
+                <div class="rev-subject-heading-icon"><i class="bi bi-book-half"></i></div>
+                <div>
+                    <h4 id="subject-group-{{ forloop.counter }}">{{ subject_group.grouper.name }}</h4>
+                    <p>{{ subject_group.list|length }} resource{% if subject_group.list|length != 1 %}s{% endif %}{% if subject_group.grouper.class_ref %} · {{ subject_group.grouper.class_ref.name }}{% endif %}</p>
+                </div>
+            </div>
+            <div class="row g-4 rev-results-grid">
+            {% for material in subject_group.list %}
             <div class="col-xl-4 col-md-6">
                 <div class="rev-card">
                     <!-- Card Top Header -->
@@ -338,7 +394,10 @@
                 </div>
             </div>
             {% endfor %}
-        </div>
+            </div>
+        </section>
+        {% endfor %}
+        {% endif %}
 
         {% elif query %}
         <!-- No Results Empty State -->
@@ -387,7 +446,7 @@
     <!-- ============================================================
          CURRICULUM QUICK EXPLORER
          ============================================================ -->
-    <section class="py-5 bg-white border-top border-bottom">
+    <section class="rev-pathways-section py-5 bg-white border-top border-bottom">
         <div class="container">
             <div class="text-center max-w-700 mx-auto mb-4">
                 <span class="converter-badge-new">Curriculum Pathways</span>
@@ -395,10 +454,10 @@
                 <p class="text-muted small mb-0">Quickly jump into materials tailored to your specific curriculum track</p>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-4 rev-pathways-grid">
                 <!-- CBC Junior Secondary -->
                 <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 transition-hover bg-light">
+                    <div class="card rev-pathway-card h-100 border-0 shadow-sm rounded-4 p-4 transition-hover bg-light">
                         <div class="rev-curriculum-icon bg-purple-subtle text-purple mb-3" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
                             <i class="bi bi-stars"></i>
                         </div>
@@ -412,7 +471,7 @@
 
                 <!-- 8-4-4 Secondary -->
                 <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 transition-hover bg-light">
+                    <div class="card rev-pathway-card h-100 border-0 shadow-sm rounded-4 p-4 transition-hover bg-light">
                         <div class="rev-curriculum-icon bg-primary-subtle text-primary mb-3" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
                             <i class="bi bi-mortarboard-fill"></i>
                         </div>
@@ -426,7 +485,7 @@
 
                 <!-- Teaching Schemes & Tools -->
                 <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 transition-hover bg-light">
+                    <div class="card rev-pathway-card h-100 border-0 shadow-sm rounded-4 p-4 transition-hover bg-light">
                         <div class="rev-curriculum-icon bg-warning-subtle text-warning mb-3" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
                             <i class="bi bi-calendar2-range-fill"></i>
                         </div>
