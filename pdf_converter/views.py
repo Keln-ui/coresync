@@ -27,7 +27,6 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_GET, require_POST
 from django.views.generic import FormView
-from .context_processors import platform_links
 from PyPDF2 import PdfMerger, PdfReader, PdfWriter
 from .models import (
     ConvertedFile, Payment, 
@@ -449,54 +448,18 @@ def _safe_cleanup(temp_dir):
 # HOME & PLATFORM ROUTING
 # ---------------------------------------------------------------------------
 def academic_index(request):
-    """Show the Academic platform homepage."""
-    request.session['active_platform'] = 'academic'
-    featured_jobs = []
-    try:
-        featured_jobs = list(JobAdvertisement.objects.filter(is_active=True, approved=True)[:6])
-    except Exception as e:
-        logger.warning(f"Could not load featured jobs: {e}")
-    total_materials = 1250
-    try:
-        from revision.models import RevisionMaterial
-        total_materials = RevisionMaterial.objects.count()
-    except Exception:
-        pass
-
-    return render(request, 'academic_index.html', {
-        'total_materials': total_materials,
-        'featured_jobs': featured_jobs,
-    })
+    """Keep the legacy academic URL pointed at the unified homepage."""
+    return render(request, 'index.html', {'unified_homepage': True})
 
 
 def converter_index(request):
-    """Show the Document Converter platform homepage."""
-    request.session['active_platform'] = 'converter'
-    return render(request, 'index.html', {'total_formats': 7})
+    """Show the document conversion workspace."""
+    return render(request, 'converter_tools.html')
 
 
 def index(request):
-    """Router view: directs to Academic or Converter platform based on host, query, or session."""
-    platform_param = request.GET.get('platform')
-    if platform_param == 'academic':
-        return academic_index(request)
-    elif platform_param == 'converter':
-        return converter_index(request)
-
-    host = request.get_host().split(':')[0].lower()
-    academic_host = getattr(settings, 'ACADEMIC_HOST', 'academic.localhost').split(':')[0].lower()
-    converter_host = getattr(settings, 'CONVERTER_HOST', 'converter.localhost').split(':')[0].lower()
-
-    if host == academic_host or host.startswith('academic'):
-        return academic_index(request)
-    elif host == converter_host or host.startswith('converter'):
-        return converter_index(request)
-
-    # Check session preference, default to academic platform
-    session_platform = request.session.get('active_platform')
-    if session_platform == 'converter':
-        return converter_index(request)
-    return academic_index(request)
+    """Show the combined Academic and Document platform homepage."""
+    return render(request, 'index.html', {'unified_homepage': True})
 
 
 # ---------------------------------------------------------------------------
@@ -2019,7 +1982,7 @@ def conversion_history(request):
 
 
 def search_materials(request):
-    """Search revision materials with advanced filters and stats."""
+    """Search revision materials with advanced filters."""
     try:
         from revision.models import RevisionMaterial, Subject, Class as SchoolClass
     except (ModuleNotFoundError, Exception):
@@ -2040,12 +2003,6 @@ def search_materials(request):
             'curricula': [],
             'term_choices': [],
             'years': [],
-            'total_materials_count': 0,
-            'free_materials_count': 0,
-            'past_papers_count': 0,
-            'marking_schemes_count': 0,
-            'notes_count': 0,
-            'top_subjects': [],
         })
     
     query = request.GET.get('q', '').strip()
@@ -2113,24 +2070,11 @@ def search_materials(request):
     subjects = []
     curricula = getattr(SchoolClass, 'CURRICULUM_CHOICES', [('cbe', 'CBC / Junior Secondary'), ('844', '8-4-4 Curriculum')])
     years = []
-    total_materials_count = 0
-    free_materials_count = 0
-    past_papers_count = 0
-    marking_schemes_count = 0
-    notes_count = 0
-    top_subjects = []
 
     try:
         classes = SchoolClass.objects.all().order_by('curriculum', 'level', 'name')
         subjects = Subject.objects.all().order_by('name')
         years = RevisionMaterial.objects.exclude(year__isnull=True).values_list('year', flat=True).distinct().order_by('-year')[:10]
-        total_materials_count = RevisionMaterial.objects.count()
-        free_materials_count = RevisionMaterial.objects.filter(is_free=True).count()
-        past_papers_count = RevisionMaterial.objects.filter(material_type='past_paper').count()
-        marking_schemes_count = RevisionMaterial.objects.filter(material_type='marking_scheme').count()
-        notes_count = RevisionMaterial.objects.filter(material_type='notes').count()
-        # Top unique subject names
-        top_subjects = Subject.objects.values_list('name', flat=True).distinct()[:8]
     except Exception as e:
         logger.warning(f"Error gathering revision search options: {e}")
     
@@ -2152,12 +2096,6 @@ def search_materials(request):
         'curricula': curricula,
         'term_choices': term_choices,
         'years': years,
-        'total_materials_count': total_materials_count,
-        'free_materials_count': free_materials_count,
-        'past_papers_count': past_papers_count,
-        'marking_schemes_count': marking_schemes_count,
-        'notes_count': notes_count,
-        'top_subjects': top_subjects,
     }
     return render(request, 'search.html', context)
 

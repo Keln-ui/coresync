@@ -56,27 +56,22 @@ Set these as environment variables or add them to a local `.env` file that is no
 
 General chat supports follow-up questions and keeps up to five recent exchanges in the visitor's session. Use **New conversation** to clear that history.
 
-## Separate Academic and Converter Sites
+## Unified CoreSynch Platform
 
-The application serves two focused homepages from the same Django project:
+CoreSynch runs as one site with a shared homepage, navigation, sign-in, and admin center. The homepage at `/` links to the revision library, document-conversion workspace, and AI assistant. The shared navigation also includes schemes of work, teaching jobs, pricing, conversion history, and PDF tools.
 
-- **Academic platform:** revision materials, teaching jobs, and scheme-of-work planning.
-- **Document converter:** document conversion, free PDF conversions, and PDF utilities.
+`/academic/` remains as a legacy URL for the unified homepage. `/converter/` opens the document-conversion workspace. Academic and document management areas remain available within the same Admin Center at `/admin/dashboard/`.
 
-The sites link to each other, but each has its own hostname and focused navigation. For local development, the default hosts are `academic.localhost` and `converter.localhost` on port `8000`. The existing `http://127.0.0.1:8000` address shows the academic homepage. Sign in separately on each local hostname; browsers do not reliably accept cookies scoped to `.localhost`.
+For local development, run the site at `http://127.0.0.1:8000`. The previous `academic.localhost` and `converter.localhost` hostnames are optional legacy aliases; both now serve the same application and navigation.
 
-Staff users see a separate site dashboard at `/admin/dashboard/` on each subdomain: the academic host focuses on learning materials, schemes of work, and job approvals, while the converter host focuses on conversions and payments. Django Admin remains available separately at `/admin/`.
-
-For hosting, point both subdomains to the same server and route both hostnames to this Django application. Configure the hostnames and HTTPS scheme in the environment:
+For hosting, point the canonical hostname to this Django application and configure it in the environment:
 
 ```text
-ACADEMIC_HOST=learn.example.com
-CONVERTER_HOST=files.example.com
 SITE_SCHEME=https
-ALLOWED_HOSTS=learn.example.com,files.example.com
+ALLOWED_HOSTS=coresync.example.com
 ```
 
-Set `SESSION_COOKIE_DOMAIN=.example.com` to share sign-in sessions and CSRF cookies between the two production subdomains. Use their common parent domain (not either individual subdomain). Without this setting, each subdomain has a separate browser session. Configure TLS and DNS for both subdomains at your hosting provider; this project does not create DNS records or deploy the server.
+Configure TLS and DNS for the hostname at your hosting provider; this project does not create DNS records or deploy the server.
 
 ## Usage
 

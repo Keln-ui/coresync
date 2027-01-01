@@ -18,6 +18,8 @@ urlpatterns = [
     path('admin/plans/toggle/<int:plan_id>/', admin_views.admin_plan_toggle, name='admin_plan_toggle'),
     path('admin/payment-settings/', admin_views.admin_payment_settings, name='admin_payment_settings'),
     path('admin/dashboard/', admin_views.admin_dashboard, name='admin_dashboard_custom'),
+    path('admin/dashboard/academic/', admin_views.admin_academic_dashboard, name='admin_academic_dashboard'),
+    path('admin/dashboard/converter/', admin_views.admin_converter_dashboard, name='admin_converter_dashboard'),
     path('admin/', admin.site.urls),
     path(
         'google-login/',

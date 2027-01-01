@@ -16,71 +16,21 @@
 <body>
     <nav class="navbar-modern">
         <div class="container-fluid px-xl-4 px-lg-3 px-3">
-            <!-- Left Group: Brand Logo & Tag -->
+            <!-- Shared CoreSynch brand -->
             <div class="d-flex align-items-center">
-                <a class="navbar-brand-modern" href="{% if is_converter_site %}{% url 'converter_index' %}{% else %}{% url 'academic_index' %}{% endif %}">
+                <a class="navbar-brand-modern" href="{% url 'index' %}">
                     <span class="navbar-brand-icon">
                         <i class="bi bi-layers-fill"></i>
                     </span>
                     <span class="navbar-brand-text">CoreSynch</span>
-                    {% if is_converter_site %}
-                    <span class="nav-badge-tag ms-1">Files</span>
-                    {% else %}
-                    <span class="nav-badge-tag ms-1">Academic</span>
-                    {% endif %}
                 </a>
             </div>
 
-            <!-- Center: Navigation Links in Desktop Mode / Dropdown in Mobile -->
+            <!-- Shared navigation across all platform features -->
             <div class="navbar-collapse-modern collapse" id="navCollapse">
-                <!-- Mobile Platform Switcher inside Drawer -->
-                <div class="d-lg-none mb-3 pt-2 pb-2 border-bottom">
-                    {% if is_converter_site %}
-                    <a href="{% url 'academic_index' %}" class="btn btn-sm btn-primary w-100 rounded-pill py-2 d-flex align-items-center justify-content-center gap-2">
-                        <i class="bi bi-mortarboard-fill"></i> Switch to Academic Hub <i class="bi bi-arrow-right"></i>
-                    </a>
-                    {% else %}
-                    <a href="{% url 'converter_index' %}" class="btn btn-sm btn-dark w-100 rounded-pill py-2 d-flex align-items-center justify-content-center gap-2">
-                        <i class="bi bi-file-earmark-pdf-fill text-danger"></i> Switch to Document Studio <i class="bi bi-arrow-right"></i>
-                    </a>
-                    {% endif %}
-                </div>
-
                 <ul class="navbar-nav-modern">
-                    {% if is_converter_site %}
                     <li class="nav-item-modern">
-                        <a class="nav-link-modern {% if request.path == '/converter/' or request.path == '/' %}active{% endif %}" href="{% url 'converter_index' %}">
-                            <i class="bi bi-house-door"></i> Home
-                        </a>
-                    </li>
-                    <li class="nav-item-modern">
-                        <a class="nav-link-modern" href="{{ converter_home_url }}#free-tools">
-                            <i class="bi bi-gift text-primary"></i> Free Tools
-                        </a>
-                    </li>
-                    <li class="nav-item-modern">
-                        <a class="nav-link-modern" href="{{ converter_home_url }}#converter">
-                            <i class="bi bi-arrow-repeat text-success"></i> Convert
-                        </a>
-                    </li>
-                    <li class="nav-item-modern">
-                        <a class="nav-link-modern {% if '/ai' in request.path %}active{% endif %}" href="{% url 'ai_assistant' %}">
-                            <i class="bi bi-stars text-info"></i> AI Assistant
-                        </a>
-                    </li>
-                    <li class="nav-item-modern">
-                        <a class="nav-link-modern" href="{{ converter_home_url }}#pdf-tools">
-                            <i class="bi bi-tools text-warning"></i> PDF Tools
-                        </a>
-                    </li>
-                    <li class="nav-item-modern">
-                        <a class="nav-link-modern {% if '/history' in request.path %}active{% endif %}" href="{% url 'conversion_history' %}">
-                            <i class="bi bi-clock-history"></i> History
-                        </a>
-                    </li>
-                    {% else %}
-                    <li class="nav-item-modern">
-                        <a class="nav-link-modern {% if request.path == '/academic/' or request.path == '/' %}active{% endif %}" href="{% url 'academic_index' %}">
+                        <a class="nav-link-modern {% if request.path == '/' or request.path == '/academic/' or request.path == '/academic-home/' or request.path == '/revision-home/' %}active{% endif %}" href="{% url 'index' %}">
                             <i class="bi bi-house-door"></i> Home
                         </a>
                     </li>
@@ -90,8 +40,8 @@
                         </a>
                     </li>
                     <li class="nav-item-modern">
-                        <a class="nav-link-modern {% if '/sow' in request.path %}active{% endif %}" href="{% url 'sow_generator' %}">
-                            <i class="bi bi-calendar2-range text-warning"></i> Scheme of Work
+                        <a class="nav-link-modern {% if '/converter' in request.path %}active{% endif %}" href="{% url 'converter_index' %}">
+                            <i class="bi bi-file-earmark-pdf text-danger"></i> Convert
                         </a>
                     </li>
                     <li class="nav-item-modern">
@@ -99,12 +49,20 @@
                             <i class="bi bi-stars text-info"></i> AI Assistant
                         </a>
                     </li>
-                    <li class="nav-item-modern">
-                        <a class="nav-link-modern {% if '/subscription' in request.path %}active{% endif %}" href="{% url 'subscription_plans' %}">
-                            <i class="bi bi-stars text-info"></i> Pricing
+                    <li class="nav-item-modern dropdown">
+                        <a class="nav-link-modern dropdown-toggle {% if '/sow' in request.path or '/jobs/' in request.path or '/subscription/' in request.path or '/history' in request.path %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            More
                         </a>
+                        <ul class="dropdown-menu border-0 shadow">
+                            <li><a class="dropdown-item" href="{% url 'sow_generator' %}"><i class="bi bi-calendar2-range me-2"></i>Scheme of Work</a></li>
+                            <li><a class="dropdown-item" href="{% url 'bom_jobs' %}"><i class="bi bi-briefcase me-2"></i>Teaching Jobs</a></li>
+                            <li><a class="dropdown-item" href="{% url 'subscription_plans' %}"><i class="bi bi-stars me-2"></i>Plans &amp; Pricing</a></li>
+                            <li><a class="dropdown-item" href="{% url 'conversion_history' %}"><i class="bi bi-clock-history me-2"></i>Conversion History</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'converter_index' %}#free-tools"><i class="bi bi-gift me-2"></i>Free Tools</a></li>
+                            <li><a class="dropdown-item" href="{% url 'converter_index' %}#pdf-tools"><i class="bi bi-tools me-2"></i>PDF Tools</a></li>
+                        </ul>
                     </li>
-                    {% endif %}
                 </ul>
 
                 <!-- Mobile Drawer Full Auth Buttons -->
@@ -122,17 +80,10 @@
 
             <!-- Right: Action Buttons Group (ALWAYS VISIBLE IN NAVBAR!) -->
             <div class="navbar-actions-modern">
-                <!-- Platform Switcher Pill (Desktop) -->
                 <div class="d-none d-lg-block">
-                    {% if is_converter_site %}
-                    <a href="{% url 'academic_index' %}" class="platform-switch-pill academic-pill" title="Jump to Academic Hub">
-                        <i class="bi bi-mortarboard-fill"></i> Academic Hub <i class="bi bi-arrow-right"></i>
+                    <a href="{% url 'converter_index' %}" class="platform-switch-pill converter-pill" title="Open document conversion tools">
+                        <i class="bi bi-file-earmark-arrow-up"></i> Open Workspace
                     </a>
-                    {% else %}
-                    <a href="{% url 'converter_index' %}" class="platform-switch-pill converter-pill" title="Jump to Document Studio">
-                        <i class="bi bi-file-earmark-pdf-fill text-danger"></i> Converter Studio <i class="bi bi-arrow-right"></i>
-                    </a>
-                    {% endif %}
                 </div>
 
                 <!-- Auth Buttons: Log In & Sign Up (or user menu) -->
@@ -199,11 +150,8 @@
             </div>
             
             <div class="footer-links">
-                {% if is_converter_site %}
-                <a href="{% url 'academic_index' %}" class="footer-link"><i class="bi bi-mortarboard me-1"></i> Academic Platform</a>
-                {% else %}
+                <a href="{% url 'search_materials' %}" class="footer-link"><i class="bi bi-journal-text me-1"></i> Revision Library</a>
                 <a href="{% url 'converter_index' %}" class="footer-link"><i class="bi bi-file-earmark-pdf me-1"></i> Document Converter</a>
-                {% endif %}
                 <a href="mailto:coresync@coresync.co.ke" class="footer-link"><i class="bi bi-envelope me-1"></i> Support</a>
                 <a href="https://wa.me/254757924041" target="_blank" class="footer-link text-success"><i class="bi bi-whatsapp me-1"></i> WhatsApp</a>
                 <a href="#" class="footer-link">Privacy &amp; Terms</a>

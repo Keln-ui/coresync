@@ -331,3 +331,27 @@ class StaffResourceUploadTests(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn('missing or invalid filename', str(form.errors))
         self.assertEqual(RevisionMaterial.objects.count(), 0)
+
+
+class RevisionDashboardTests(TestCase):
+    def test_revision_home_keeps_search_and_curriculum_browsing(self):
+        response = self.client.get(reverse('revision_home'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Search materials, subjects, or classes')
+        self.assertContains(response, 'Choose Your Curriculum')
+        self.assertContains(response, 'By Subject')
+        self.assertNotContains(response, 'Study Tips &amp; Resources')
+        self.assertNotContains(response, 'Create Free Account')
+
+    def test_material_search_keeps_advanced_filters_without_extra_dashboard_sections(self):
+        response = self.client.get(reverse('search_materials'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Curriculum')
+        self.assertContains(response, 'Class / Form')
+        self.assertContains(response, 'Document Type')
+        self.assertContains(response, 'Browse by Subject')
+        self.assertNotContains(response, 'Total Documents')
+        self.assertNotContains(response, 'Complete Education Ecosystem')
+        self.assertNotContains(response, 'Full Catalog')

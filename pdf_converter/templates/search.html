@@ -21,74 +21,6 @@
                 </p>
             </div>
 
-            <!-- Stats Strip -->
-            <div class="rev-stats-strip">
-                <div class="rev-stat-item">
-                    <div class="rev-stat-icon indigo">
-                        <i class="bi bi-collection-fill"></i>
-                    </div>
-                    <div>
-                        <div class="rev-stat-val">{{ total_materials_count|default:"1,250" }}+</div>
-                        <div class="rev-stat-label">Total Documents</div>
-                    </div>
-                </div>
-
-                <div class="rev-stat-item">
-                    <div class="rev-stat-icon emerald">
-                        <i class="bi bi-check2-circle"></i>
-                    </div>
-                    <div>
-                        <div class="rev-stat-val">{{ marking_schemes_count|default:"380" }}+</div>
-                        <div class="rev-stat-label">Marking Schemes</div>
-                    </div>
-                </div>
-
-                <div class="rev-stat-item">
-                    <div class="rev-stat-icon amber">
-                        <i class="bi bi-file-earmark-text-fill"></i>
-                    </div>
-                    <div>
-                        <div class="rev-stat-val">{{ past_papers_count|default:"450" }}+</div>
-                        <div class="rev-stat-label">Past Examinations</div>
-                    </div>
-                </div>
-
-                <div class="rev-stat-item">
-                    <div class="rev-stat-icon sky">
-                        <i class="bi bi-unlock-fill"></i>
-                    </div>
-                    <div>
-                        <div class="rev-stat-val">{{ free_materials_count|default:"600" }}+</div>
-                        <div class="rev-stat-label">Free Resources</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick Filter Chips -->
-            <div class="rev-filter-chips">
-                <a href="{% url 'search_materials' %}" class="rev-chip {% if not selected_type and not selected_price and not selected_curriculum %}active{% endif %}">
-                    <i class="bi bi-grid-fill"></i> All Resources
-                </a>
-                <a href="{% url 'search_materials' %}?type=past_paper" class="rev-chip {% if selected_type == 'past_paper' %}active{% endif %}">
-                    <i class="bi bi-file-earmark-pdf"></i> Past Papers
-                </a>
-                <a href="{% url 'search_materials' %}?type=marking_scheme" class="rev-chip {% if selected_type == 'marking_scheme' %}active{% endif %}">
-                    <i class="bi bi-check2-square"></i> Marking Schemes
-                </a>
-                <a href="{% url 'search_materials' %}?type=notes" class="rev-chip {% if selected_type == 'notes' %}active{% endif %}">
-                    <i class="bi bi-journal-text"></i> Subject Notes
-                </a>
-                <a href="{% url 'search_materials' %}?curriculum=cbe" class="rev-chip {% if selected_curriculum == 'cbe' %}active{% endif %}">
-                    <i class="bi bi-mortarboard"></i> CBC (Grade 7-9)
-                </a>
-                <a href="{% url 'search_materials' %}?curriculum=844" class="rev-chip {% if selected_curriculum == '844' %}active{% endif %}">
-                    <i class="bi bi-mortarboard-fill"></i> 8-4-4 (Form 1-4)
-                </a>
-                <a href="{% url 'search_materials' %}?price=free" class="rev-chip {% if selected_price == 'free' %}active{% endif %}">
-                    <i class="bi bi-gift"></i> Free Downloads
-                </a>
-            </div>
-
             <!-- Search & Multi-Filter Box -->
             <form method="GET" action="{% url 'search_materials' %}" class="rev-search-container">
                 <!-- Search Bar -->
@@ -233,15 +165,9 @@
                 </p>
             </div>
 
-            <!-- Quick Browse Shortcut to Full Subject Index -->
-            <div class="d-flex align-items-center gap-2">
-                <a href="{% url 'browse_by_subject' %}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1">
-                    <i class="bi bi-book me-1"></i> Browse by Subject
-                </a>
-                <a href="{% url 'browse_materials' %}" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1">
-                    <i class="bi bi-folder me-1"></i> Full Catalog
-                </a>
-            </div>
+            <a href="{% url 'browse_by_subject' %}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1">
+                <i class="bi bi-book me-1"></i> Browse by Subject
+            </a>
         </div>
 
         <!-- Material Cards Grid -->
@@ -376,93 +302,10 @@
                 <a href="{% url 'browse_by_subject' %}" class="btn btn-primary rounded-pill px-4">
                     <i class="bi bi-book me-1"></i> Explore by Subject
                 </a>
-                <a href="{% url 'sow_generator' %}" class="btn btn-outline-secondary rounded-pill px-4">
-                    <i class="bi bi-calendar2-range me-1"></i> Scheme of Work
-                </a>
             </div>
         </div>
         {% endif %}
     </div>
 
-    <!-- ============================================================
-         CURRICULUM QUICK EXPLORER
-         ============================================================ -->
-    <section class="py-5 bg-white border-top border-bottom">
-        <div class="container">
-            <div class="text-center max-w-700 mx-auto mb-4">
-                <span class="converter-badge-new">Curriculum Pathways</span>
-                <h3 class="fw-bold mb-2">Explore by Educational Level</h3>
-                <p class="text-muted small mb-0">Quickly jump into materials tailored to your specific curriculum track</p>
-            </div>
-
-            <div class="row g-4">
-                <!-- CBC Junior Secondary -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 transition-hover bg-light">
-                        <div class="rev-curriculum-icon bg-purple-subtle text-purple mb-3" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
-                            <i class="bi bi-stars"></i>
-                        </div>
-                        <h5 class="fw-bold text-dark mb-1">CBC Junior Secondary</h5>
-                        <p class="text-muted small mb-3">Grades 7, 8, and 9 competency-based assessment test papers, integrated science, pre-technical notes, and project work.</p>
-                        <a href="{% url 'search_materials' %}?curriculum=cbe" class="fw-semibold text-primary text-decoration-none mt-auto">
-                            Browse CBC Resources &rarr;
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 8-4-4 Secondary -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 transition-hover bg-light">
-                        <div class="rev-curriculum-icon bg-primary-subtle text-primary mb-3" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
-                            <i class="bi bi-mortarboard-fill"></i>
-                        </div>
-                        <h5 class="fw-bold text-dark mb-1">8-4-4 High School</h5>
-                        <p class="text-muted small mb-3">Form 1 through Form 4 national examination preparations, KCSE past papers with marking schemes, and topical revision tests.</p>
-                        <a href="{% url 'search_materials' %}?curriculum=844" class="fw-semibold text-primary text-decoration-none mt-auto">
-                            Browse KCSE Resources &rarr;
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Teaching Schemes & Tools -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 transition-hover bg-light">
-                        <div class="rev-curriculum-icon bg-warning-subtle text-warning mb-3" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
-                            <i class="bi bi-calendar2-range-fill"></i>
-                        </div>
-                        <h5 class="fw-bold text-dark mb-1">Lesson Schemes &amp; Planning</h5>
-                        <p class="text-muted small mb-3">Automated Scheme of Work generator for teachers, curriculum syllabi, and administrative classroom record formats.</p>
-                        <a href="{% url 'sow_generator' %}" class="fw-semibold text-primary text-decoration-none mt-auto">
-                            Generate Scheme of Work &rarr;
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================================
-         COMPLEMENTARY ECOSYSTEM CTA
-         ============================================================ -->
-    <section class="py-5">
-        <div class="container text-center py-4">
-            <div class="p-5 bg-white rounded-4 border shadow-sm max-w-700 mx-auto">
-                <span class="badge bg-success-subtle text-success fw-bold text-uppercase px-3 py-2 rounded-pill mb-3">Complete Education Ecosystem</span>
-                <h3 class="fw-bold mb-3">All Your Academic Tools in One Place</h3>
-                <p class="text-muted mb-4">Convert, plan, revise, and discover teaching opportunities across Kenya with CoreSynch.</p>
-                <div class="d-flex justify-content-center flex-wrap gap-3">
-                    <a href="{% url 'sow_generator' %}" class="btn btn-outline-primary rounded-pill px-4 py-2">
-                        <i class="bi bi-calendar2-check me-1"></i> Scheme of Work
-                    </a>
-                    <a href="{% url 'bom_jobs' %}" class="btn btn-outline-success rounded-pill px-4 py-2">
-                        <i class="bi bi-briefcase me-1"></i> Teaching Vacancies
-                    </a>
-                    <a href="{% url 'converter_index' %}" class="btn btn-outline-dark rounded-pill px-4 py-2">
-                        <i class="bi bi-file-earmark-pdf me-1"></i> Document Converter Studio
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
 </div>
 {% endblock %}

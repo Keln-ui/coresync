@@ -259,8 +259,6 @@ def staff_bulk_upload_resources(request):
 
 def revision_home(request):
     """Home page for revision materials"""
-    from django.db.models import Sum, Count
-    
     # Get all classes grouped by curriculum and level
     cbe_primary = Class.objects.filter(curriculum='cbe', level='primary')
     cbe_secondary = Class.objects.filter(curriculum='cbe', level='secondary')
@@ -270,17 +268,6 @@ def revision_home(request):
     eight_four_secondary = Class.objects.filter(curriculum='844', level='secondary')
     eight_four_college = Class.objects.filter(curriculum='844', level='college')
     
-    # Get recent materials
-    recent_materials = RevisionMaterial.objects.all().order_by('-created_at')[:10]
-    
-    # Stats
-    total_materials = RevisionMaterial.objects.count()
-    free_count = RevisionMaterial.objects.filter(is_free=True).count()
-    premium_count = total_materials - free_count
-    total_downloads = RevisionMaterial.objects.aggregate(total=Sum('download_count'))['total'] or 0
-    cbe_total = cbe_primary.count() + cbe_secondary.count() + cbe_college.count()
-    eight_four_total = eight_four_primary.count() + eight_four_secondary.count() + eight_four_college.count()
-    
     context = {
         'cbe_primary': cbe_primary,
         'cbe_secondary': cbe_secondary,
@@ -288,13 +275,6 @@ def revision_home(request):
         'eight_four_primary': eight_four_primary,
         'eight_four_secondary': eight_four_secondary,
         'eight_four_college': eight_four_college,
-        'recent_materials': recent_materials,
-        'total_materials': total_materials,
-        'free_count': free_count,
-        'premium_count': premium_count,
-        'total_downloads': total_downloads,
-        'cbe_total': cbe_total,
-        'eight_four_total': eight_four_total,
     }
     
     return render(request, 'revision/home.html', context)

@@ -3,10 +3,8 @@ from django.contrib.auth.decorators import user_passes_test
 from django.contrib.auth.models import User
 from django.db.models import Sum, Count, Q
 from django.utils import timezone
-from django.conf import settings
 from datetime import timedelta
 from django.contrib import messages
-from urllib.parse import urlsplit
 from .models import (
     ConvertedFile,
     JobAdvertisement,
@@ -37,12 +35,8 @@ def staff_login_required(view_func):
 
 @staff_login_required
 def admin_dashboard(request):
-    """Show the dashboard for the current site."""
-    host = request.get_host().split(':')[0].lower()
-    converter_host = getattr(settings, 'CONVERTER_HOST', 'converter.localhost').split(':')[0].lower()
-    if host == converter_host or host.startswith('converter'):
-        return _converter_admin_dashboard(request)
-    return _academic_admin_dashboard(request)
+    """Show the unified admin center."""
+    return render(request, 'admin/unified_dashboard.html')
 
 
 def _academic_admin_dashboard(request):
@@ -242,6 +236,18 @@ def _converter_admin_dashboard(request):
     }
     
     return render(request, 'admin/converter_dashboard.html', context)
+
+
+@staff_login_required
+def admin_academic_dashboard(request):
+    """Show academic operations from the unified admin center."""
+    return _academic_admin_dashboard(request)
+
+
+@staff_login_required
+def admin_converter_dashboard(request):
+    """Show conversion and payment operations from the unified admin center."""
+    return _converter_admin_dashboard(request)
 
 
 # ---------------------------------------------------------------------------
